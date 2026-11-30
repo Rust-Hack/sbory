@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fbf6ef">
 <link rel="icon" href="data:,">
-<title>Сборы: компания на мероприятия</title>
+<title>JoinMe — компания на вечер</title>
 <style>
 :root {
   --bg: #fbf6ef; --card: #ffffff; --ink: #2a2433; --muted: #5f596b; --line: #eadfd0; --page: #efe6d8; --field-border: #8a7f6e;
@@ -223,12 +223,12 @@ ul.rules { margin: 0; padding-left: 22px; display: flex; flex-direction: column;
 <script>
 'use strict';
 /* ============================ НАСТРОЙКИ ============================ */
-/* Рабочее имя — «Сборы»; всё имя и всё, что можно подкрутить, — здесь. Настоящая база по умолчанию ВЫКЛЮЧЕНА (net.enabled):
+/* Имя — «JoinMe» (решение Глеба 30.11.2026, бот @joinme_minsk_bot); всё имя и всё, что можно подкрутить, — здесь. Настоящая база по умолчанию ВЫКЛЮЧЕНА (net.enabled):
    включать только после «да» владельца на запуск supabase.sql. Секретные ключи сюда не класть никогда: публичный ключ sb_publishable_… — можно. */
 const CONFIG = {
-  appName: 'Сборы',
+  appName: 'JoinMe',
   net: { enabled: false, url: 'https://prbdvcqzzvsrbgmsiwoe.supabase.co', key: 'sb_publishable_xgzLFxuAfrSpJKPD0zbpiQ_V9YYqurh', timeoutMs: 8000 },
-  tgAppLink: '',   // https://t.me/<бот>/<приложение> (без ?startapp). Пока пусто: бот будет создан позже.
+  tgAppLink: 'https://t.me/joinme_minsk_bot',   // главный Mini App бота (без ?startapp); в пробном режиме не используется
   poll: { feed: 30000, table: 5000, chat: 3000, my: 30000, me: 30000 },
   acts: ['Мафия', 'Бильярд', 'Квиз', 'Пейнтбол', 'Боулинг', 'Настолки', 'Лазертаг', 'Клуб'],
   seatsDef: { 'Мафия': [10, 6], 'Бильярд': [6, 4], 'Квиз': [8, 6], 'Пейнтбол': [10, 6], 'Боулинг': [6, 4], 'Настолки': [8, 6], 'Лазертаг': [10, 6], 'Клуб': [6, 4] },
@@ -755,7 +755,7 @@ function mockBar() { return NET.mode() === 'mock' ? '<div class="mockbar">Про
 function offlineBar() { return S.offline ? '<div class="notice bad">Нет связи: показываю то, что успели загрузить.</div>' : ''; }
 function hintCard() {
   if (lsGet('eb_hint')) return '';
-  return '<div class="card onb"><p><b>Сборы</b> — компания на игру или встречу. Занимай место. Набрался минимум — идём. Не набрался — стол отменится сам, платить заранее не нужно.</p><button class="iconbtn onbx" data-act="hintClose" aria-label="Закрыть подсказку">' + icon('x', 22) + '</button></div>';
+  return '<div class="card onb"><p><b>' + esc(CONFIG.appName) + '</b> — компания на игру или встречу. Занимай место. Набрался минимум — идём. Не набрался — стол отменится сам, платить заранее не нужно.</p><button class="iconbtn onbx" data-act="hintClose" aria-label="Закрыть подсказку">' + icon('x', 22) + '</button></div>';
 }
 function skelCards(n) { let h = '<div role="status" aria-label="Загружаю" class="stack" style="gap:12px">'; for (let i = 0; i < n; i++) h += '<div class="skel"></div>'; return h + '</div>'; }
 function screenFeed() {
@@ -894,7 +894,7 @@ function screenProfile() {
     h += '<div class="card stack"><h3>Мои данные</h3><p class="muted">Имя, возраст и сообщения чата видят только участники твоих столов. Удалить всё можно в любой момент.</p><button class="btn sec danger" data-act="delAsk">Удалить мои данные</button></div>';
   } else h += '<div class="card stack"><h3>Профиля пока нет</h3><p class="muted">Он появится, когда ты займёшь место за столом или создашь свой. Это занимает полминуты.</p><button class="btn" data-act="nav" data-r="/">Выбрать стол</button></div>';
   h += '<div class="card stack"><h3>Как это работает</h3><ol class="steps"><li>Выбери стол и займи место.</li><li>Набралось минимум к сроку решения — стол состоится. Нет — отменится сам, без штрафа.</li><li>Платить заранее не нужно: расходы на месте, у каждого свои.</li></ol></div>';
-  h += '<div class="card stack"><h3>О сервисе</h3><p class="muted">«' + esc(CONFIG.appName) + '»: компания на вечер. Столы создают люди, мы места не проверяем. Всем 18+, встречи в людных местах.</p></div>';
+  h += '<div class="card stack"><h3>О сервисе</h3><p class="muted">«' + esc(CONFIG.appName) + '»: компания на вечер. Столы создают люди. Места, имена и возраст мы не проверяем: их пишут сами люди. Только 18+, встречи в людных местах.</p></div>';
   return h + '</div>' + nav('/me');
 }
 
@@ -1009,7 +1009,7 @@ function render() {
   if (ui.lastHash !== location.hash) { window.scrollTo(0, 0); ui.lastHash = location.hash; if (r.n === 'chat') ui.chatFirst = true; }
   if (r.n === 'chat') { paintChat(ui.chatFirst ? 'first' : false); const c = S.chat[r.id]; if (c && c.status === 'ok') ui.chatFirst = false; }
   tgBack(r.n === 't' || r.n === 'chat' || r.n === 'create');
-  document.title = CONFIG.appName + ': компания на мероприятия';
+  document.title = CONFIG.appName + ' — компания на вечер';
 }
 window.addEventListener('hashchange', () => {
   const r = route();
@@ -1039,7 +1039,7 @@ async function doCreate() {
   else toast(statusText(r.status));
 }
 function shareLink(code) {
-  return CONFIG.tgAppLink ? CONFIG.tgAppLink + '?startapp=t' + code : location.origin + location.pathname + '?t=' + code + (NET.explicit ? '&net=mock' : '');
+  return CONFIG.tgAppLink && NET.mode() === 'real' ? CONFIG.tgAppLink + '?startapp=t' + code : location.origin + location.pathname + '?t=' + code + (NET.explicit ? '&net=mock' : '');
 }
 function doShare(code) {
   const t = S.tables[code], link = shareLink(code), text = t && t !== 'none' ? 'Идём: ' + t.act + ', ' + whenText(t.starts_at) + '. Занимай место:' : 'Идём вместе. Занимай место:';
