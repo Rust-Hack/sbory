@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf6ef">
+<link rel="icon" href="data:,">
+<title>Сборы: компания на мероприятия</title>
+<style>
+:root {
+  --bg: #fbf6ef; --card: #ffffff; --ink: #2a2433; --muted: #5f596b; --line: #eadfd0; --page: #efe6d8; --field-border: #8a7f6e;
+  --pri: #c23a18; --pri-ink: #ffffff; --pri-soft: #ffe7de; --pri-text: #c23a18; --pri-line: #f5c9b9;
+  --ok: #0b6e62; --ok-soft: #d9f3ee; --ok-ink: #0b4f46; --ok-btn: #0b6e62;
+  --warn: #6b4a00; --warn-soft: #fff0c9; --bad: #b3261e; --bad-soft: #fde4e1; --bad-ink: #7d1912; --bad-btn: #b3261e; --info: #1d3f85; --info-soft: #e8f0ff;
+  --off: #6f6980; --bar: #b36b00; --dis: #6f6980;
+  --chip-on-bg: #2a2433; --chip-on-ink: #ffffff; --grey-soft: #efe9e0; --grey-ink: #3f3a49; --track: #efe3d3; --track2: #e5d7c3;
+  --toast-bg: #2a2433; --toast-ink: #ffffff; --scrim: rgba(30, 20, 10, .45); --mock-bg: #fff0c9;
+  --r: 16px; --r2: 12px;
+  --shadow: 0 2px 10px rgba(80, 50, 20, .08);
+  color-scheme: light;
+}
+html.dark {
+  --bg: #17141c; --card: #221e2b; --ink: #f2eee8; --muted: #aaa3b8; --line: #3a3447; --page: #0f0d13; --field-border: #8f88a0;
+  --pri-soft: #3b2119; --pri-text: #ff8a68; --pri-line: #5a3326;
+  --ok: #6fe0cc; --ok-soft: #12332e; --ok-ink: #6fe0cc; --ok-btn: #0b6e62;
+  --warn: #f2c96b; --warn-soft: #3a2e0f; --bad: #ff9d94; --bad-soft: #3d1a17; --bad-ink: #ff9d94; --bad-btn: #b3261e; --info: #9db9ff; --info-soft: #16254a;
+  --off: #6f6980; --bar: #e0a23a; --dis: #8f88a0;
+  --chip-on-bg: #f2eee8; --chip-on-ink: #17141c; --grey-soft: #2c2736; --grey-ink: #d6d0e0; --track: #3a3447; --track2: #3a3447;
+  --toast-bg: #3a3447; --toast-ink: #f2eee8; --scrim: rgba(0, 0, 0, .6); --mock-bg: #3a2e0f;
+  --shadow: 0 2px 10px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--page); }
+body { margin: 0; font: 16px/1.45 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--page); overflow-wrap: anywhere; word-break: break-word; }
+#app { max-width: 430px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; background: var(--bg); position: relative; padding-bottom: 96px; box-shadow: 0 0 40px rgba(0,0,0,.12); overflow-x: hidden; }
+#app.nonav { padding-bottom: 150px; }
+#app.chatpg { padding-bottom: 150px; }
+h1, h2, h3, p, ol, ul { margin: 0; }
+h1 { font-size: 22px; line-height: 1.2; }
+h2 { font-size: 20px; line-height: 1.25; }
+h3 { font-size: 18px; line-height: 1.3; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; min-height: 44px; }
+button:disabled { cursor: default; }
+input, select, textarea { font: inherit; font-size: 16px; color: var(--ink); width: 100%; min-height: 48px; border: 2px solid var(--field-border); border-radius: var(--r2); padding: 10px 12px; background: var(--card); }
+textarea { min-height: 88px; resize: none; }
+:focus-visible { outline: 3px solid #2b6fd6; outline-offset: 2px; }
+.muted { color: var(--muted); }
+.b { font-weight: 700; }
+.t18 { font-size: 18px; font-weight: 700; line-height: 1.3; }
+.t20 { font-size: 20px; font-weight: 700; line-height: 1.25; }
+.okc { color: var(--ok); }
+.mono { font-variant-numeric: tabular-nums; font-weight: 700; }
+.ic { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ic.inl { vertical-align: -4px; margin-right: 2px; }
+.lnk { color: var(--muted); text-decoration: none; min-height: 44px; padding: 0 8px; font-weight: 600; }
+.lnk.u { color: var(--pri-text); text-decoration: underline; padding: 0; text-align: left; }
+
+.top { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 8px 16px 8px; border-bottom: 1px solid var(--line); }
+.row { display: flex; align-items: center; gap: 8px; }
+.top .row { min-height: 44px; }
+.top h1 { min-width: 0; }
+.iconbtn { width: 44px; height: 44px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); flex: none; display: flex; align-items: center; justify-content: center; padding: 0; }
+.page { padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; }
+.card { background: var(--card); border-radius: var(--r); padding: 16px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+.wrap { flex-wrap: wrap; }
+.grow { flex: 1; min-width: 0; }
+.sp { justify-content: space-between; }
+.dayh { margin-top: 4px; }
+
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chips.fade { -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); padding-right: 24px; }
+.top .chips { margin-top: 6px; padding-bottom: 0; }
+.chip { flex: none; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--card); border: 2px solid var(--line); font-weight: 600; white-space: nowrap; }
+.chip.on { background: var(--chip-on-bg); color: var(--chip-on-ink); border-color: var(--chip-on-bg); }
+.chip.dis { background: transparent; border-style: dashed; color: var(--dis); text-decoration: line-through; pointer-events: none; }
+.chips.wrapped { flex-wrap: wrap; overflow: visible; }
+
+.tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; font-weight: 600; font-size: 16px; line-height: 1.4; }
+.tag.act { color: #fff; }
+.pill { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 12px; border-radius: 999px; font-weight: 700; white-space: nowrap; flex: none; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.grey { background: var(--grey-soft); color: var(--muted); }
+.pill.mine { background: var(--ok-soft); color: var(--ok-ink); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.nv { color: var(--muted); font-weight: 600; }
+.line1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.av { border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 16px; flex: none; border: 2px solid var(--card); }
+.av.none { background: var(--grey-soft); color: var(--muted); }
+.avs { display: flex; flex: none; }
+.avs .av { margin-left: -10px; }
+.avs > :first-child { margin-left: 0; }
+
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 20px; border-radius: var(--r); font-weight: 700; background: var(--pri); color: var(--pri-ink); width: 100%; text-align: center; }
+.btn.sec { background: var(--card); color: var(--ink); border: 2px solid var(--line); }
+.btn.sec.danger { color: var(--bad); border-color: var(--bad); min-height: 48px; }
+.btn.ok { background: var(--ok-btn); }
+.btn.bad { background: var(--bad-btn); }
+.btn.ghost { background: transparent; color: var(--pri-text); min-height: 48px; text-decoration: underline; }
+.btn.off { background: var(--off); color: #fff; opacity: 1; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.why { color: var(--muted); text-align: center; }
+.why:empty { display: none; }
+.ctn { text-align: center; padding: 12px 0; }
+
+.bar { height: 10px; border-radius: 6px; background: var(--track); position: relative; }
+.bar i { display: block; height: 100%; border-radius: 6px; background: var(--ok); }
+.bar i.low { background: var(--bar); }
+.bar b { position: absolute; top: -4px; width: 3px; height: 18px; background: var(--ink); border-radius: 2px; }
+.minl { font-size: 16px; color: var(--muted); }
+
+.nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; background: var(--card); border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 76px 1fr 1fr; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); z-index: 20; align-items: end; }
+.nav button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; border-radius: var(--r2); font-weight: 600; color: var(--muted); }
+.nav button.on { color: var(--pri-text); }
+.nav .fab { width: 56px; height: 56px; min-height: 56px; border-radius: 50%; background: var(--pri); color: #fff; margin: -22px auto 0; box-shadow: 0 4px 14px rgba(194,58,24,.4); }
+.cta { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; background: var(--card); border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); z-index: 20; display: flex; flex-direction: column; gap: 8px; }
+
+.feedcard { display: flex; flex-direction: column; gap: 6px; width: 100%; text-align: left; border-left: 4px solid var(--c, var(--line)); position: relative; }
+.feedcard .row { align-items: baseline; }
+.feedcard .price { color: var(--muted); }
+.soon { background: var(--warn-soft); color: var(--warn); border-radius: var(--r2); padding: 6px 10px; font-weight: 600; }
+.card.onb { position: relative; display: flex; flex-direction: column; gap: 8px; padding-right: 56px; }
+.onbx { position: absolute; top: 4px; right: 4px; }
+.steps { padding-left: 22px; display: flex; flex-direction: column; gap: 4px; }
+
+.facts { display: flex; flex-direction: column; gap: 14px; }
+.frow { display: flex; gap: 12px; align-items: flex-start; }
+.frow .ic { margin-top: 2px; }
+.sub { display: block; color: var(--muted); font-weight: 400; font-size: 16px; }
+ul.rules { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.person { display: flex; align-items: center; gap: 12px; min-height: 48px; width: 100%; text-align: left; }
+.trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+.trust > span { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.trust svg { color: var(--ok); }
+
+.notice { border-radius: var(--r2); padding: 12px; }
+.notice.ok { background: var(--ok-soft); color: var(--ok-ink); }
+.notice.warn { background: var(--warn-soft); color: var(--warn); }
+.notice.bad { background: var(--bad-soft); color: var(--bad-ink); }
+.notice.info { background: var(--info-soft); color: var(--info); }
+.strip { display: flex; gap: 12px; align-items: flex-start; border-radius: var(--r); padding: 14px 14px 14px 12px; border-left: 4px solid; min-height: 56px; }
+.strip .st { font-size: 18px; font-weight: 700; line-height: 1.3; }
+.strip .ss { margin-top: 2px; }
+.strip.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-ink); }
+.strip.warn { background: var(--warn-soft); border-color: var(--bar); color: var(--warn); }
+.strip.info { background: var(--info-soft); border-color: #2b6fd6; color: var(--info); }
+.strip.grey { background: var(--grey-soft); border-color: #8a8394; color: var(--grey-ink); }
+.strip.bad { background: var(--bad-soft); border-color: var(--bad); color: var(--bad-ink); }
+.mockbar { border-radius: var(--r2); padding: 6px 12px; min-height: 40px; display: flex; align-items: center; background: var(--warn-soft); color: var(--warn); }
+.mini { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+
+.sheetbg { position: fixed; inset: 0; background: var(--scrim); z-index: 40; display: flex; align-items: flex-end; justify-content: center; }
+.sheet { background: var(--card); width: 100%; max-width: 430px; border-radius: 22px 22px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); max-height: 92vh; max-height: 92dvh; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
+.sheet.pf { overflow: hidden; }
+.sbody { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.sbody > * { flex: none; }
+.sact { flex: none; display: flex; flex-direction: column; gap: 8px; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 100px; max-width: 380px; width: calc(100% - 32px); background: var(--toast-bg); color: var(--toast-ink); padding: 12px 16px; border-radius: var(--r2); z-index: 30; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+
+.step { display: flex; gap: 4px; }
+.step i { flex: 1; height: 6px; border-radius: 3px; background: var(--track2); }
+.step i.on { background: var(--pri); }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile { min-height: 56px; border-radius: var(--r); font-weight: 700; color: #fff; padding: 8px; text-align: center; border: 3px solid transparent; }
+.tile.on { border-color: var(--ink); box-shadow: 0 0 0 3px var(--card) inset; }
+.stepper { display: flex; align-items: center; gap: 12px; }
+.stepper button { width: 52px; height: 52px; border-radius: var(--r); background: var(--card); border: 2px solid var(--line); font-size: 26px; font-weight: 700; }
+.stepper b { min-width: 48px; text-align: center; font-size: 26px; }
+.lab { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.lab input, .lab select { font-weight: 400; }
+.check { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 6px 0; text-align: left; width: 100%; flex-shrink: 0; }
+.check .bx { width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--field-border); background: var(--card); flex: none; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; }
+.check.on .bx { background: var(--ok-btn); border-color: var(--ok-btn); }
+.opt { display: block; width: 100%; text-align: left; padding: 12px 14px; border-radius: var(--r); background: var(--card); border: 2px solid var(--line); min-height: 56px; }
+.opt.on { border-color: var(--ink); }
+
+.chat { display: flex; flex-direction: column; gap: 10px; }
+.pinned { background: var(--card); border: 1px solid var(--line); border-radius: var(--r2); padding: 8px 12px; color: var(--muted); }
+.msg { display: flex; gap: 8px; align-items: flex-end; max-width: 90%; }
+.msg.me { align-self: flex-end; flex-direction: row-reverse; }
+.bub { background: var(--card); border: 1px solid var(--line); padding: 8px 12px; border-radius: 16px 16px 16px 4px; }
+.msg.me .bub { background: var(--pri-soft); border-color: var(--pri-line); border-radius: 16px 16px 4px 16px; }
+.bub .nm { font-weight: 700; display: block; }
+.chatin { display: flex; gap: 8px; }
+.chatin input { flex: 1; }
+.chatin .btn.send { width: 48px; min-height: 48px; height: 48px; padding: 0; border-radius: 50%; flex: none; }
+
+.seg { display: grid; grid-template-columns: 1fr 1fr 1fr; background: var(--track); border-radius: var(--r); padding: 4px; gap: 4px; }
+.seg button { border-radius: var(--r2); font-weight: 700; padding: 0 4px; }
+.seg button.on { background: var(--card); box-shadow: var(--shadow); }
+.empty { text-align: center; padding: 24px 12px; }
+.hello { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 32px 8px 8px; }
+.hello .ic { color: var(--muted); }
+.card.onb { background: var(--pri-soft); border-color: var(--pri-line); }
+.skel { height: 120px; background: var(--line); border-radius: var(--r); }
+.venue-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.sub2 { color: var(--muted); display: flex; gap: 8px; align-items: center; }
+
+/* отклик на нажатие и плавность (только если человек не просил поменьше движения) */
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .chip, .tile, .opt, .iconbtn, .nav button, .card[data-act], .seg button, .stepper button { transition: transform .12s, background-color .12s, filter .12s; }
+  .btn:active, .chip:active, .tile:active, .opt:active, .iconbtn:active, .nav button:active, .card[data-act]:active, .seg button:active, .stepper button:active { transform: scale(.97); }
+  .btn:active { filter: brightness(.92); }
+  @keyframes up { from { transform: translateY(100%); } }
+  @keyframes fadein { from { opacity: 0; } }
+  @keyframes pulse { 50% { opacity: .5; } }
+  .sheetbg.in { animation: fadein .18s ease-out; }
+  .sheetbg.in .sheet { animation: up .22s ease-out; }
+  .toast { animation: fadein .2s ease-out; }
+  .skel { animation: pulse 1.2s ease-in-out infinite; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sheet"></div>
+<div id="toast"></div>
+<script>
+'use strict';
+/* ============================ НАСТРОЙКИ ============================ */
+/* Рабочее имя — «Сборы»; всё имя и всё, что можно подкрутить, — здесь. Настоящая база по умолчанию ВЫКЛЮЧЕНА (net.enabled):
+   включать только после «да» владельца на запуск supabase.sql. Секретные ключи сюда не класть никогда: публичный ключ sb_publishable_… — можно. */
+const CONFIG = {
+  appName: 'Сборы',
+  net: { enabled: false, url: 'https://prbdvcqzzvsrbgmsiwoe.supabase.co', key: 'sb_publishable_xgzLFxuAfrSpJKPD0zbpiQ_V9YYqurh', timeoutMs: 8000 },
+  tgAppLink: '',   // https://t.me/<бот>/<приложение> (без ?startapp). Пока пусто: бот будет создан позже.
+  poll: { feed: 30000, table: 5000, chat: 3000, my: 30000, me: 30000 },
+  acts: ['Мафия', 'Бильярд', 'Квиз', 'Пейнтбол', 'Боулинг', 'Настолки', 'Лазертаг', 'Клуб'],
+  seatsDef: { 'Мафия': [10, 6], 'Бильярд': [6, 4], 'Квиз': [8, 6], 'Пейнтбол': [10, 6], 'Боулинг': [6, 4], 'Настолки': [8, 6], 'Лазертаг': [10, 6], 'Клуб': [6, 4] },
+  colors: { 'Мафия': '#7a4fd6', 'Бильярд': '#0b7a6d', 'Квиз': '#9a5b00', 'Пейнтбол': '#c0392b', 'Боулинг': '#2b6fd6', 'Настолки': '#8a6a1f', 'Лазертаг': '#d6336c', 'Клуб': '#444b8f' },
+  districts: ['Центральный', 'Советский', 'Партизанский', 'Московский', 'Фрунзенский', 'Заводской', 'Октябрьский', 'Первомайский'],
+  times: ['12:00', '15:00', '18:00', '19:00', '19:30', '20:00', '21:00', '23:00'],
+  prices: [0, 5, 8, 10, 15, 20, 35],
+  mockKey: 'eb_mock_db'
+};
+const $ = s => document.querySelector(s);
+const qs = location.search;
+const PARAM = k => { const m = new RegExp('[?&]' + k + '=([^&]*)').exec(qs); return m ? decodeURIComponent(m[1]) : ''; };
+const IN_TG = /tgWebAppData=/.test(location.hash + location.search);
+const TAG = PARAM('me').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 12), SUF = TAG ? '_' + TAG : '';
+const HOUR = 3600000, MIN = 60000;
+
+/* ============================ ТЕКСТ И ВРЕМЯ ============================ */
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function pl(n, f) { const a = Math.abs(n) % 100, b = a % 10; if (a > 10 && a < 20) return f[2]; if (b > 1 && b < 5) return f[1]; if (b === 1) return f[0]; return f[2]; }
+const WD = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+const MON = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+const MONG = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+let srvOff = 0; // сдвиг часов сервера относительно часов телефона
+const nowMs = () => Date.now() + srvOff;
+function day0(ms) { const d = new Date(ms); d.setHours(0, 0, 0, 0); return d; }
+function dayDiff(ms) { return Math.round((day0(ms) - day0(nowMs())) / 86400000); }
+function hhmm(ms) { const d = new Date(ms); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+function dayLow(ms) { const df = dayDiff(ms), d = new Date(ms); return df === 0 ? 'сегодня' : df === 1 ? 'завтра' : df === -1 ? 'вчера' : WD[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()]; }
+function dayHead(ms) { const df = dayDiff(ms), d = new Date(ms); return df === 0 ? 'Сегодня' : df === 1 ? 'Завтра' : WD[d.getDay()] + ', ' + d.getDate() + ' ' + MONG[d.getMonth()]; }
+function whenText(ms) { const df = dayDiff(ms), d = new Date(ms); return (df === 0 ? 'Сегодня' : df === 1 ? 'Завтра' : WD[d.getDay()] + ', ' + d.getDate() + ' ' + MON[d.getMonth()]) + ', ' + hhmm(ms); }
+function atWhen(ms) { const w = dayLow(ms); return hhmm(ms) + (w === 'сегодня' || w === 'завтра' || w === 'вчера' ? ' ' + w : ' (' + w + ')'); }
+const dot = s => { s = String(s || '').trim(); return s && !/[.!?]$/.test(s) ? s + '.' : s; };
+function leftText(ms) {
+  if (ms <= 0) return '0 мин';
+  const m = Math.ceil(ms / MIN);
+  if (m >= 2880) return Math.floor(m / 1440) + ' дн.';
+  if (m >= 60) return Math.floor(m / 60) + ' ч ' + (m % 60) + ' мин';
+  return m + ' мин';
+}
+function timerSpan(ts) { return '<span class="mono" data-dl="' + ts + '">' + leftText(ts - nowMs()) + '</span>'; }
+function money(n) { return n == null ? 'Узнаем позже' : n > 0 ? n + ' BYN' : 'Бесплатно'; }
+function leadFor(h) { return h >= 36 ? 24 : h >= 6 ? 3 : 0; } // как на сервере: два порога, меньше 6 часов создать нельзя
+const initial = s => (Array.from(String(s || '?').trim())[0] || '?').toUpperCase();
+function hash32(s) { let h = 2166136261; s = String(s); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function av(name, size) {
+  const s = size || 40;
+  if (name == null) return '<span class="av none" style="width:' + s + 'px;height:' + s + 'px" aria-hidden="true">' + icon('me', Math.round(s * .55)) + '</span>';
+  const c = Object.values(CONFIG.colors)[hash32(name) % 8];
+  return '<span class="av" style="background:' + c + ';width:' + s + 'px;height:' + s + 'px" aria-hidden="true">' + esc(initial(name)) + '</span>';
+}
+
+/* ============================ ХРАНИЛИЩЕ, TELEGRAM, ЛИЧНОСТЬ ============================ */
+function lsGet(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } }
+function lsSet(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (_) { return false; } }
+function lsDel(k) { try { window.localStorage.removeItem(k); } catch (_) {} }
+function randHex(n) {
+  try { const a = new Uint8Array(Math.ceil(n / 2)); crypto.getRandomValues(a); return Array.from(a, b => b.toString(16).padStart(2, '0')).join('').slice(0, n); }
+  catch (_) { let s = ''; while (s.length < n) s += Math.floor(Math.random() * 16).toString(16); return s; }
+}
+function toUuid(h) { return h.slice(0, 8) + '-' + h.slice(8, 12) + '-4' + h.slice(13, 16) + '-8' + h.slice(17, 20) + '-' + h.slice(20, 32); }
+function seededHex(str, n) { let out = '', i = 0; while (out.length < n) out += hash32(str + '#' + (i++)).toString(16).padStart(8, '0') + hash32(i + '#' + str).toString(16).padStart(8, '0'); return out.slice(0, n); }
+
+const TG = { on: false, app: null, user: null };
+const ME = { id: '', secret: '' };
+const MEKEY = 'eb_me' + SUF;
+function meValid(o) { return !!o && /^[0-9a-f-]{36}$/.test(o.id || '') && /^[0-9a-f]{32}$/.test(o.secret || ''); }
+function meStore() { lsSet(MEKEY, JSON.stringify({ id: ME.id, secret: ME.secret })); }
+function meInit() {
+  let o = null;
+  try { const raw = lsGet(MEKEY); o = raw ? JSON.parse(raw) : null; } catch (_) {}
+  if (!meValid(o)) o = TAG ? { id: toUuid(seededHex('id' + TAG, 32)), secret: seededHex('sec' + TAG, 32) } : { id: toUuid(randHex(32)), secret: randHex(32) };
+  ME.id = o.id; ME.secret = o.secret; meStore();
+}
+function meReset() { ME.id = toUuid(randHex(32)); ME.secret = randHex(32); meStore(); tgCloudSet(); }
+function tgCloudSet() {
+  const cs = TG.app && TG.app.CloudStorage; if (!cs) return;
+  try { cs.setItem('eb_me', JSON.stringify({ id: ME.id, secret: ME.secret }), () => {}); } catch (_) {}
+}
+function tgSyncIdentity(done) {
+  const app = TG.app, cs = app && app.CloudStorage; let fin = false;
+  const end = () => { if (!fin) { fin = true; done(); } };
+  if (!cs || (app.isVersionAtLeast && !app.isVersionAtLeast('6.9'))) { end(); return; }
+  setTimeout(end, 2500);
+  try {
+    cs.getItem('eb_me', (err, val) => {
+      let c = null; try { c = val ? JSON.parse(val) : null; } catch (_) {}
+      if (!err && meValid(c) && c.id !== ME.id) { ME.id = c.id; ME.secret = c.secret; meStore(); }
+      else if (!err && (!c || c.id !== ME.id)) tgCloudSet();
+      end();
+    });
+  } catch (_) { end(); }
+}
+function tgNameOf(u) {
+  if (!u) return '';
+  const n = cleanName([u.first_name, u.last_name ? u.last_name[0] + '.' : ''].filter(Boolean).join(' '));
+  return n.length >= 2 ? n : cleanName(u.username || '').length >= 2 ? cleanName(u.username) : '';
+}
+function cleanName(s) { return String(s == null ? '' : s).replace(/[<>&"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24); }
+/* тема: в Telegram берём colorScheme и следим за themeChanged; вне Telegram — prefers-color-scheme */
+function applyTheme() {
+  let dark = false;
+  if (TG.app && TG.app.colorScheme) dark = TG.app.colorScheme === 'dark';
+  else { try { dark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (_) {} }
+  document.documentElement.classList.toggle('dark', dark);
+  const bg = dark ? '#17141c' : '#fbf6ef', m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', bg);
+  const app = TG.app; if (!app) return;
+  try { if (app.setHeaderColor) app.setHeaderColor(bg); } catch (_) {}
+  try { if (app.setBackgroundColor) app.setBackgroundColor(bg); } catch (_) {}
+  try { if (app.setBottomBarColor) app.setBottomBarColor(dark ? '#221e2b' : '#ffffff'); } catch (_) {}
+}
+applyTheme();
+try { const mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)'); if (mq && mq.addEventListener) mq.addEventListener('change', applyTheme); } catch (_) {}
+function tgInit(app, done) {
+  if (!app || TG.on) { done(); return; }
+  TG.on = true; TG.app = app; TG.user = (app.initDataUnsafe || {}).user || null;
+  try { app.ready(); } catch (_) {}
+  try { app.expand(); } catch (_) {}
+  try { if (app.disableVerticalSwipes) app.disableVerticalSwipes(); } catch (_) {}
+  try { if (app.onEvent) app.onEvent('themeChanged', applyTheme); } catch (_) {}
+  applyTheme();
+  try { if (app.BackButton) app.BackButton.onClick(() => goBack()); } catch (_) {}
+  tgSyncIdentity(done);
+}
+function tgStartParam() { const p = TG.app && (TG.app.initDataUnsafe || {}).start_param; const m = /^t([A-Za-z0-9]{6})$/.exec(p || ''); return m ? m[1].toUpperCase() : ''; }
+function tgBack(show) { try { if (TG.app && TG.app.BackButton) show ? TG.app.BackButton.show() : TG.app.BackButton.hide(); } catch (_) {} }
+
+/* ============================ СВЯЗЬ: настоящий Supabase и поддельный сервер ============================ */
+/* Один объект NET с двумя реализациями. Ответы всех функций — jsonb со словом status (как в supabase.sql).
+   Настоящая база включается ТОЛЬКО флагом CONFIG.net.enabled (по умолчанию выключен). Иначе — поддельный сервер MOCK
+   в браузере (localStorage + BroadcastChannel): ?net=mock или, пока база не включена, автоматически с плашкой «Пробный режим». */
+const NET = {
+  mode() {
+    if (PARAM('net') === 'mock') return 'mock';
+    if (CONFIG.net.enabled && CONFIG.net.url && CONFIG.net.key && PARAM('net') !== 'off') return 'real';
+    return 'mock';
+  },
+  explicit: PARAM('net') === 'mock',
+  nudge: null,
+  call(fn, args) { return this.mode() === 'real' ? realCall(fn, args) : MOCK.call(fn, args); }
+};
+function realCall(fn, args) {
+  const c = CONFIG.net, ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const t = setTimeout(() => { if (ctl) ctl.abort(); }, c.timeoutMs);
+  return fetch(String(c.url).replace(/\/+$/, '') + '/rest/v1/rpc/' + fn, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: c.key, Authorization: 'Bearer ' + c.key },
+    body: JSON.stringify(args || {}),
+    signal: ctl ? ctl.signal : undefined
+  }).then(r => { clearTimeout(t); if (!r.ok) throw new Error('http ' + r.status); return r.json(); }, e => { clearTimeout(t); throw e; });
+}
+
+/* ---------- поддельный сервер: та же логика, что в supabase.sql, функция в функцию ---------- */
+const MOCK = {
+  offline: false, mem: null, bc: null, fn: {},
+  load() {
+    let raw = null;
+    try { raw = window.localStorage.getItem(CONFIG.mockKey); } catch (_) { raw = this.mem; }
+    let db = null; try { db = raw ? JSON.parse(raw) : null; } catch (_) {}
+    if (db && db.people) return db;
+    return { off: 0, seq: 0, people: {}, tables: {}, seats: [], messages: [], reports: [] };
+  },
+  save(db) {
+    const s = JSON.stringify(db);
+    try { window.localStorage.setItem(CONFIG.mockKey, s); } catch (_) { this.mem = s; }
+    try { if (this.bc) this.bc.postMessage(1); } catch (_) {}
+  },
+  reset() { try { window.localStorage.removeItem(CONFIG.mockKey); } catch (_) {} this.mem = null; },
+  advance(ms) { const db = this.load(); db.off += ms; this.save(db); },
+  call(fn, args) {
+    return new Promise((res, rej) => {
+      setTimeout(() => {
+        if (MOCK.offline) { rej(new Error('offline')); return; }
+        try {
+          const f = MOCK.fn[fn]; if (!f) throw new Error('нет функции ' + fn);
+          const db = MOCK.load(), before = JSON.stringify(db), out = f(db, args || {}); if (JSON.stringify(db) !== before) MOCK.save(db); /* читающие запросы ничего не пишут: иначе вкладки затирают друг друга */
+          res(JSON.parse(JSON.stringify(out)));
+        } catch (e) { rej(e); }
+      }, 0);
+    });
+  }
+};
+try { if (typeof BroadcastChannel !== 'undefined') { MOCK.bc = new BroadcastChannel('eb_mock'); MOCK.bc.onmessage = () => { try { if (NET.nudge) NET.nudge(); } catch (_) {} }; } } catch (_) {}
+
+(function mockFunctions() {
+  const F = MOCK.fn, ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', ACTS = CONFIG.acts, MS_END = 3 * HOUR, MS_CHAT = 27 * HOUR, MS_KEEP = 30 * 86400000;
+  const now = db => Date.now() + db.off;
+  const hash = s => hash32('a' + s).toString(16) + hash32('b' + s).toString(16) + hash32('c' + s).toString(16);
+  const rcode = n => { let r = ''; for (let i = 0; i < n; i++) r += ABC[Math.floor(Math.random() * 32)]; return r; };
+  const clean = (p, n) => String(p == null ? '' : p).replace(/[<>\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+  const hasLink = p => /(@|:\/\/|www\.|t\.me|https?|[a-zа-яё0-9-]\.(com|ru|by|org|net|me|io|ly|su|рф)(?![a-zа-яё0-9]))/i.test(String(p || ''));
+  const when = ms => { const d = new Date(ms + 3 * HOUR); return ('0' + d.getUTCHours()).slice(-2) + ':' + ('0' + d.getUTCMinutes()).slice(-2) + ', ' + d.getUTCDate() + ' ' + MON[d.getUTCMonth()]; };
+  const who = (db, id, secret) => {
+    if (!id || String(secret || '').length < 16) return 'forbidden';
+    const p = db.people[id]; if (!p) return 'no_person';
+    return p.hash === hash(secret) ? 'ok' : 'forbidden';
+  };
+  const seatsOf = (db, code) => db.seats.filter(s => s.t === code);
+  const phase = (db, t) => t.status === 'cancelled' ? 'cancelled' : now(db) >= t.starts + MS_END ? 'past' : now(db) >= t.starts ? 'started' : 'open';
+  const chatState = (db, t, me) => {
+    if (!me || !(t.author === me || db.seats.some(s => s.t === t.code && s.p === me))) return 'none';
+    if (t.status === 'cancelled') return 'closed';
+    if (now(db) >= t.starts + MS_CHAT) return 'closed';
+    return t.chatOpen ? 'open' : 'wait';
+  };
+  const deadline = t => t.starts - t.lead * HOUR;
+  function settle(db) {
+    Object.values(db.tables).forEach(t => {
+      if (t.status !== 'open' || t.decided || deadline(t) > now(db)) return;
+      const n = seatsOf(db, t.code).length;
+      if (n < t.min) { t.status = 'cancelled'; t.cancelledAt = now(db); t.reason = 'Не набралось ' + t.min + ' к ' + when(deadline(t)) + ': записалось ' + n; }
+      else t.decided = true;
+    });
+    db.messages = db.messages.filter(m => { const t = db.tables[m.t]; return !(t && now(db) >= t.starts + MS_CHAT + MS_KEEP); });
+  }
+  function tjson(db, t, me) {
+    const seats = seatsOf(db, t.code), ppl = seats.map(s => ({ id: s.p, name: (db.people[s.p] || {}).name || '?' }));
+    ppl.sort((a, b) => (b.id === t.author) - (a.id === t.author));
+    const au = db.people[t.author];
+    return { code: t.code, act: t.act, starts_at: t.starts, venue: t.venue, district: t.district, address: t.address, price: t.price, seats: t.seats, min: t.min,
+      lead_h: t.lead, deadline: deadline(t), descr: t.descr, phase: phase(db, t), cancel_reason: t.reason || null, decided: !!t.decided, going: seats.length,
+      people: ppl.map(p => ({ name: p.name, author: p.id === t.author, me: p.id === me })), author_name: au ? au.name : null,
+      is_author: !!me && t.author === me, joined: !!me && seats.some(s => s.p === me), chat: chatState(db, t, me) };
+  }
+  const isInt = x => typeof x === 'number' && Number.isInteger(x);
+  const code = a => String(a.p_code || '').toUpperCase();
+  const authed = (db, a) => who(db, a.p_id, a.p_secret);
+  const optMe = (db, a) => (a.p_id && who(db, a.p_id, a.p_secret) === 'ok') ? a.p_id : null;
+
+  F.eb_me = (db, a) => { const w = authed(db, a); if (w !== 'ok') return { status: w }; const p = db.people[a.p_id]; p.seen = now(db); return { status: 'ok', now: now(db), me: { name: p.name, age: p.age, nick: p.nick } }; };
+  F.eb_profile_save = (db, a) => {
+    if (!a.p_id || String(a.p_secret || '').length < 16) return { status: 'bad_secret' };
+    const w = authed(db, a); if (w === 'forbidden') return { status: 'forbidden' };
+    const name = clean(a.p_name, 24), nick = clean(a.p_nick, 24);
+    if (name.length < 2 || hasLink(name)) return { status: 'bad_name' };
+    if (hasLink(nick)) return { status: 'bad_nick' };
+    if (!isInt(a.p_age) || a.p_age < 18 || a.p_age > 99) return { status: 'bad_age' };
+    if (a.p_consent !== true) return { status: 'no_consent' };
+    if (w === 'ok') { const p = db.people[a.p_id]; p.name = name; p.age = a.p_age; p.nick = nick; p.seen = now(db); }
+    else db.people[a.p_id] = { hash: hash(a.p_secret), name, age: a.p_age, nick, consentAt: now(db), seen: now(db) };
+    return { status: 'ok', me: { name, age: a.p_age, nick } };
+  };
+  F.eb_feed = (db, a) => {
+    settle(db); const me = optMe(db, a);
+    const list = Object.values(db.tables).filter(t => t.status === 'open' && t.starts > now(db)).sort((x, y) => x.starts - y.starts).slice(0, 100);
+    return { status: 'ok', now: now(db), tables: list.map(t => tjson(db, t, me)) };
+  };
+  F.eb_table_get = (db, a) => {
+    settle(db); const me = optMe(db, a), t = db.tables[code(a)];
+    if (!t) return { status: 'not_found' };
+    return { status: 'ok', now: now(db), table: tjson(db, t, me) };
+  };
+  F.eb_my = (db, a) => {
+    const w = authed(db, a); if (w !== 'ok') return { status: w };
+    settle(db);
+    const list = Object.values(db.tables).filter(t => t.author === a.p_id || db.seats.some(s => s.t === t.code && s.p === a.p_id)).sort((x, y) => y.starts - x.starts).slice(0, 100);
+    return { status: 'ok', now: now(db), tables: list.map(t => tjson(db, t, a.p_id)) };
+  };
+  F.eb_table_create = (db, a) => {
+    const w = authed(db, a); if (w !== 'ok') return { status: w };
+    settle(db);
+    const T = a.p_table;
+    if (!T || typeof T !== 'object' || Array.isArray(T)) return { status: 'bad_table' };
+    if (!ACTS.includes(T.act)) return { status: 'bad_act' };
+    if (T.crowded !== true) return { status: 'need_crowded' };
+    if (!isInt(T.starts_at) || T.starts_at < 1e9 * 1000) return { status: 'bad_time' };
+    const h = (T.starts_at - now(db)) / HOUR, lead = leadFor(h);
+    if (lead === 0) return { status: 'too_soon' };
+    if (h > 24 * 60) return { status: 'too_far' };
+    const venue = clean(T.venue, 40);
+    if (venue.length < 2) return { status: 'bad_venue' };
+    const district = clean(T.district, 20), address = clean(T.address, 80), descr = clean(T.descr, 200);
+    let price = null;
+    if (T.price != null) { if (!isInt(T.price) || T.price < 0 || T.price > 500) return { status: 'bad_price' }; price = T.price; }
+    if (!isInt(T.seats) || T.seats < 4 || T.seats > 10) return { status: 'bad_seats' };
+    if (!isInt(T.min) || T.min < 3 || T.min > T.seats) return { status: 'bad_min' };
+    if (Object.values(db.tables).filter(t => t.author === a.p_id && t.created > now(db) - 24 * HOUR).length >= 5) return { status: 'too_many' };
+    let c; do { c = rcode(6); } while (db.tables[c]);
+    db.tables[c] = { code: c, author: a.p_id, act: T.act, starts: T.starts_at, venue, district, address, price, seats: T.seats, min: T.min, lead, descr, status: 'open', decided: false, chatOpen: null, created: now(db) };
+    db.seats.push({ t: c, p: a.p_id, at: now(db) });
+    return { status: 'ok', code: c, now: now(db) };
+  };
+  F.eb_table_cancel = (db, a) => {
+    const w = authed(db, a); if (w !== 'ok') return { status: w };
+    settle(db); const t = db.tables[code(a)];
+    if (!t) return { status: 'not_found' };
+    if (t.author !== a.p_id) return { status: 'not_author' };
+    const ph = phase(db, t);
+    if (ph === 'cancelled') return { status: 'cancelled' };
+    if (ph !== 'open') return { status: 'started' };
+    t.status = 'cancelled'; t.cancelledAt = now(db); t.reason = 'Автор отменил стол';
+    return { status: 'ok' };
+  };
+  F.eb_join = (db, a) => {
+    const w = authed(db, a); if (w !== 'ok') return { status: w };
+    settle(db); const t = db.tables[code(a)];
+    if (!t) return { status: 'not_found' };
+    const ph = phase(db, t);
+    if (ph === 'cancelled') return { status: 'cancelled' };
+    if (ph !== 'open') return { status: 'started' };
+    if (db.seats.some(s => s.t === t.code && s.p === a.p_id)) return { status: 'already' };
+    const n = seatsOf(db, t.code).length;
+    if (n >= t.seats) return { status: 'full' };
+    db.seats.push({ t: t.code, p: a.p_id, at: now(db) });
+    if (n + 1 >= t.min && !t.chatOpen) t.chatOpen = now(db);
+    return { status: 'ok', now: now(db), table: tjson(db, t, a.p_id) };
+  };
+  F.eb_leave = (db, a) => {
+    const w = authed(db, a); if (w !== 'ok') return { status: w };
+    settle(db); const t = db.tables[code(a)];
+    if (!t) return { status: 'not_found' };
+    if (t.author === a.p_id) return { status: 'author_cannot_leave' };
+    const ph = phase(db, t);
+    if (ph === 'cancelled') return { status: 'cancelled' };
+    if (ph !== 'open') return { status: 'started' };
+    const i = db.seats.findIndex(s => s.t === t.code && s.p === a.p_id);
+    if (i < 0) return { status: 'not_in' };
+    db.seats.splice(i, 1);
+    return { status: 'ok', now: now(db), table: tjson(db, t, a.p_id) };
+  };
+  F.eb_chat_get = (db, a) => {
+    const w = authed(db, a); if (w !== 'ok') return { status: w };
+    settle(db); const t = db.tables[code(a)];
+    if (!t) return { status: 'not_found' };
+    const st = chatState(db, t, a.p_id);
+    if (st === 'none') return { status: 'not_member' };
+    if (st === 'wait') return { status: 'chat_wait', need: Math.max(t.min - seatsOf(db, t.code).length, 0) };
+    if (st === 'closed') return { status: 'chat_closed' };
+    const after = a.p_after || 0;
+    const msgs = db.messages.filter(m => m.t === t.code && m.id > after).sort((x, y) => x.id - y.id).slice(0, 200);
+    return { status: 'ok', now: now(db), closes_at: t.starts + MS_CHAT,
+      messages: msgs.map(m => ({ id: m.id, name: (db.people[m.p] || {}).name || '?', mine: m.p === a.p_id, at: m.at, text: m.body })) };
+  };
+  F.eb_chat_send = (db, a) => {
+    const w = authed(db, a); if (w !== 'ok') return { status: w };
+    settle(db); const t = db.tables[code(a)];
+    if (!t) return { status: 'not_found' };
+    const st = chatState(db, t, a.p_id);
+    if (st === 'none') return { status: 'not_member' };
+    if (st === 'wait') return { status: 'chat_wait' };
+    if (st === 'closed') return { status: 'chat_closed' };
+    if (String(a.p_text == null ? '' : a.p_text).trim().length > 500) return { status: 'bad_text' };
+    const body = clean(a.p_text, 500);
+    if (body.length < 1) return { status: 'bad_text' };
+    if (db.messages.some(m => m.p === a.p_id && m.at > now(db) - 1000)) return { status: 'too_fast' };
+    const id = ++db.seq; db.messages.push({ id, t: t.code, p: a.p_id, body, at: now(db) });
+    return { status: 'ok', id };
+  };
+  F.eb_report = (db, a) => {
+    const w = authed(db, a); if (w !== 'ok') return { status: w };
+    const t = db.tables[code(a)];
+    if (!t) return { status: 'not_found' };
+    const reason = clean(a.p_reason, 200);
+    if (reason.length < 1) return { status: 'bad_text' };
+    if (db.reports.filter(r => r.reporter === a.p_id && r.at > now(db) - 24 * HOUR).length >= 10) return { status: 'too_many' };
+    db.reports.push({ reporter: a.p_id, t: t.code, about: t.author, reason, at: now(db) });
+    return { status: 'ok' };
+  };
+  F.eb_delete_me = (db, a) => {
+    const w = authed(db, a); if (w !== 'ok') return { status: w };
+    settle(db);
+    Object.values(db.tables).forEach(t => { if (t.author === a.p_id && t.status === 'open' && t.starts > now(db)) { t.status = 'cancelled'; t.cancelledAt = now(db); t.reason = 'Автор удалил свои данные'; } });
+    Object.values(db.tables).forEach(t => { if (t.author === a.p_id) t.author = null; });
+    db.seats = db.seats.filter(s => s.p !== a.p_id);
+    db.messages = db.messages.filter(m => m.p !== a.p_id);
+    delete db.people[a.p_id];
+    return { status: 'ok' };
+  };
+})();
+
+/* ============================ СОСТОЯНИЕ И ЗАПРОСЫ ============================ */
+const S = { me: null, meLoaded: false, feed: null, feedErr: false, my: null, tables: {}, chat: {}, filter: { day: 'any', act: '' }, myTab: 'going', draft: null, offline: false, tgName: '' };
+const ui = { sheet: null, pf: { name: '', age: '', nick: '', consent: false }, from: '/', sig: '', toastT: 0, sending: false, last: {}, busy: {}, reason: '' };
+const NO_NET = 'Нет связи. Проверь интернет и нажми «Повторить».';
+const STATUS_TEXT = {
+  forbidden: 'Не удалось подтвердить, что это ты. Перезапусти приложение.', no_person: 'Сначала заполни профиль.', bad_secret: 'Не удалось подтвердить, что это ты. Перезапусти приложение.',
+  bad_age: 'Возраст: число от 18.', bad_name: 'Имя: от 2 знаков, без ссылок и адресов.', bad_nick: 'Ник без ссылок и адресов.', no_consent: 'Нужна галочка согласия на данные.',
+  not_found: 'Такого стола нет.', cancelled: 'Стол отменён.', started: 'Стол уже начался.', full: 'Мест нет.', already: 'Ты уже в этом столе.', not_in: 'Тебя нет в этом столе.',
+  too_soon: 'Меньше чем за 6 часов до начала стол создать нельзя.', too_far: 'Слишком далеко: столы создаём не дальше чем на 60 дней.', bad_seats: 'Мест должно быть от 4 до 10.', bad_min: 'Минимум: от 3 и не больше мест.',
+  bad_act: 'Выбери занятие из списка.', bad_venue: 'Напиши название места.', bad_price: 'Цена: от 0 до 500.', bad_time: 'Неверное время.', bad_table: 'Не получилось создать стол.', need_crowded: 'Нужна галочка: место людное.',
+  too_many: 'Слишком много за сутки. Попробуй позже.', too_fast: 'Не так быстро: одно сообщение в секунду.', chat_wait: 'Чат ещё не открылся.', chat_closed: 'Чат закрыт.', not_member: 'Чат только для тех, кто идёт.',
+  bad_text: 'Текст: от 1 до 500 знаков.', author_cannot_leave: 'Автор не выходит из стола, а отменяет его.', not_author: 'Отменить может только автор.', busy: 'Сервер занят, повтори.'
+};
+const statusText = s => STATUS_TEXT[s] || 'Не получилось (' + s + '). Повтори.';
+function api(fn, args) {
+  return NET.call(fn, Object.assign({ p_id: ME.id, p_secret: ME.secret }, args || {})).then(r => {
+    S.offline = false;
+    if (r && typeof r.now === 'number') srvOff = r.now - Date.now();
+    return r;
+  }, e => { S.offline = true; throw e; });
+}
+function route() { const m = (location.hash || '#/').replace(/^#\/?/, '').split('/'); return { n: !m[0] || /^tgWebApp/.test(m[0]) ? 'feed' : m[0], id: (m[1] || '').toUpperCase() }; } /* в Telegram адрес приходит как #tgWebAppData=…: это лента */
+function go(p) { const h = '#' + p; if (location.hash === h) render(); else location.hash = h; }
+function goBack() {
+  const r = route();
+  if (r.n === 'chat') go('/t/' + r.id);
+  else if (r.n === 'create') go('/');
+  else go(ui.from || '/');
+}
+
+async function loadMe() {
+  try { const r = await api('eb_me'); S.me = r.status === 'ok' ? r.me : null; S.meLoaded = true; }
+  catch (_) { S.meLoaded = true; }
+}
+async function loadFeed() {
+  const r = await api('eb_feed');
+  if (r.status === 'ok') { S.feed = r.tables; S.feedErr = false; }
+}
+async function loadMy() { const r = await api('eb_my'); if (r.status === 'ok') S.my = r.tables; else if (r.status === 'no_person') S.my = []; }
+async function loadTable(code) {
+  const r = await api('eb_table_get', { p_code: code });
+  if (r.status === 'ok') S.tables[code] = r.table; else if (r.status === 'not_found') S.tables[code] = 'none';
+}
+async function loadChat(code, full) {
+  const c = S.chat[code] || (S.chat[code] = { status: '', msgs: [], last: 0, need: 0, closes: 0 });
+  const r = await api('eb_chat_get', { p_code: code, p_after: full ? 0 : c.last });
+  const st = r.status === 'ok' ? 'ok' : r.status;
+  const changed = st !== c.status; c.status = st; c.need = r.need || 0; if (r.closes_at) c.closes = r.closes_at;
+  if (r.status === 'ok') { if (full) { c.msgs = []; c.last = 0; } r.messages.forEach(m => { if (!c.msgs.some(x => x.id === m.id)) c.msgs.push(m); c.last = Math.max(c.last, m.id); }); }
+  return { changed, added: r.status === 'ok' && r.messages.length > 0 };
+}
+
+/* опрос: раз в секунду смотрим, что пора обновить на текущем экране */
+function sigOf() {
+  const r = route();
+  if (r.n === 'feed') return JSON.stringify([S.feed, S.feedErr, S.offline, S.me && S.me.name, S.filter]);
+  if (r.n === 't') return JSON.stringify([S.tables[r.id], S.me && S.me.name, S.offline]);
+  if (r.n === 'my') return JSON.stringify([S.my, S.myTab, S.myTabSet, S.offline]);
+  if (r.n === 'me') return JSON.stringify([S.me, S.offline]);
+  if (r.n === 'chat') { const c = S.chat[r.id]; return JSON.stringify([c && c.status, c && c.need, S.tables[r.id] && S.tables[r.id].act]); }
+  return ui.sig;
+}
+async function refresh(force) {
+  const r = route(), kind = r.n === 'feed' ? 'feed' : r.n === 't' ? 'table' : r.n === 'my' ? 'my' : r.n === 'chat' ? 'chat' : r.n === 'me' && S.offline ? 'me' : '';
+  if (!kind || ui.busy[kind]) return;
+  const t = Date.now(); if (!force && t - (ui.last[kind] || 0) < (S.offline ? 3000 : CONFIG.poll[kind])) return;
+  ui.busy[kind] = true; ui.last[kind] = t;
+  const key = location.hash;
+  try {
+    let paint = false;
+    if (kind === 'feed') await loadFeed();
+    else if (kind === 'my') await loadMy();
+    else if (kind === 'me') await loadMe();
+    else if (kind === 'table') await loadTable(r.id);
+    else if (kind === 'chat') {
+      if (!S.tables[r.id]) await loadTable(r.id);
+      const x = await loadChat(r.id, false);
+      if (key === location.hash && x.added) paintChat(true);
+    }
+    if (key === location.hash && sigOf() !== ui.sig) render();
+  } catch (_) { if (key === location.hash && sigOf() !== ui.sig) render(); }
+  finally { ui.busy[kind] = false; }
+}
+NET.nudge = () => { refresh(true); };
+setInterval(() => { if (!document.hidden) refresh(false); }, 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(true); });
+/* живой отсчёт */
+setInterval(() => {
+  document.querySelectorAll('[data-dl]').forEach(e => {
+    const rem = +e.dataset.dl - nowMs(); e.textContent = leftText(rem);
+    if (rem <= 0 && !e.dataset.fired) { e.dataset.fired = '1'; setTimeout(() => refresh(true), 800); }
+  });
+}, 1000);
+
+/* ============================ ИКОНКИ И ОБЩИЕ КУСОЧКИ ============================ */
+const IC = {
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pin: '<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',
+  coin: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 10a2 2 0 0 1 2-1.5h1.5a1.8 1.8 0 0 1 0 3.5h-3a1.8 1.8 0 0 0 0 3.5H13a2 2 0 0 0 2-1.5"/>',
+  shield0: '<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/>',
+  people: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.5 0 4 1.5 4 4"/>',
+  lock: '<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  more: '<circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  cross: '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  feed: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  my: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>',
+  me: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.6-7 8-7s8 2.5 8 7"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  share: '<path d="M12 4v11M8 8l4-4 4 4M5 13v6h14v-6"/>',
+  calplus: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M12 13v5M9.5 15.5h5"/>',
+  send: '<path d="M5 12h14M13 6l6 6-6 6"/>'
+};
+function icon(n, s, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" width="' + (s || 24) + '" height="' + (s || 24) + '" viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + '</svg>'; }
+function topbar(title, o) {
+  o = o || {};
+  return '<div class="top"><div class="row">' + (o.back && !TG.on ? '<button class="iconbtn" data-act="back" aria-label="Назад">' + icon('back', 24) + '</button>' : '') + '<h1 class="grow line1">' + esc(title) + '</h1>' +
+    (o.menu ? '<button class="iconbtn" data-act="menu" data-code="' + o.menu + '" aria-label="Меню">' + icon('more', 24) + '</button>' : '') + '</div>' + (o.after || '') + '</div>';
+}
+function nav(cur) {
+  const b = (r, label, ic) => '<button data-act="nav" data-r="' + r + '" class="' + (cur === r ? 'on' : '') + '"' + (cur === r ? ' aria-current="page"' : '') + '>' + icon(ic, 24) + '<span>' + label + '</span></button>';
+  return '<nav class="nav" aria-label="Разделы">' + b('/', 'Лента', 'feed') + '<button class="fab" data-act="nav" data-r="/create" aria-label="Создать стол">' + icon('plus', 28) + '</button>' + b('/my', 'Мои', 'my') + b('/me', 'Профиль', 'me') + '</nav>';
+}
+function chip(act, v, label, on) { return '<button class="chip' + (on ? ' on' : '') + '" data-act="' + act + '" data-v="' + esc(v) + '" aria-pressed="' + !!on + '">' + esc(label) + '</button>'; }
+function strip(kind, ic, title, sub, extra) { return '<div class="strip ' + kind + '">' + icon(ic, 26) + '<div class="grow"><div class="st">' + title + '</div>' + (sub ? '<div class="ss">' + sub + '</div>' : '') + (extra || '') + '</div></div>'; }
+function actTag(a) { return '<span class="tag act" style="background:' + CONFIG.colors[a] + '">' + esc(a) + '</span>'; }
+function titleOf(t) { if (t.phase && t.phase !== 'open') return t.act; const f = t.seats - t.going; return t.act + (f > 0 ? ', ещё ' + f + ' ' + pl(f, ['место', 'места', 'мест']) : ', мест нет'); }
+function pill(t) { if (t.phase === 'open' && t.going >= t.seats) return '<span class="pill grey">Мест нет</span>'; return '<span class="pill ' + (t.going >= t.min ? 'ok' : 'warn') + '">' + t.going + ' из ' + t.seats + '</span>'; }
+function avRow(t, n) { return '<span class="avs">' + t.people.slice(0, n).map(p => av(p.name, 36)).join('') + '</span>'; }
+function namesOf(t, n) { const ns = t.people.map(p => p.me ? 'Ты' : p.name), more = ns.length - n; return ns.slice(0, n).join(', ') + (more > 0 ? ' +' + more : ''); }
+
+/* ============================ ЭКРАНЫ ============================ */
+function tableCard(t) {
+  const full = t.phase === 'open' && t.going >= t.seats, mineTag = t.is_author ? 'Твой стол' : t.joined ? 'Ты идёшь' : '';
+  let h = '<button class="card feedcard" data-act="open" data-code="' + t.code + '" style="--c:' + CONFIG.colors[t.act] + '">';
+  h += '<div class="row sp"><span class="t20">' + esc(whenText(t.starts_at)) + '</span>' + (t.price == null ? '<span class="price">Цена позже</span>' : '<span class="t20' + (t.price === 0 ? ' okc' : '') + '">' + money(t.price) + '</span>') + '</div>';
+  h += '<div class="row sp" style="gap:8px"><div class="t18 clamp2 grow">' + esc(full ? t.act : titleOf(t)) + '</div>' + (mineTag ? '<span class="pill mine">' + mineTag + '</span>' : '') + '</div>';
+  h += '<div class="line1 muted">' + esc(t.venue) + (t.district ? ' · ' + esc(t.district) : '') + '</div>';
+  h += '<div class="row sp" style="gap:8px">' + avRow(t, 3) + '<span class="grow muted line1">' + esc(namesOf(t, 2)) + '</span>' + pill(t) + '</div>';
+  if (t.going < t.min && t.phase === 'open') h += '<div class="soon">Отменим в ' + hhmm(t.deadline) + ' ' + esc(dayLow(t.deadline)) + ', если нас будет меньше ' + t.min + '</div>';
+  return h + '</button>';
+}
+function visible(t) {
+  const f = S.filter, d = new Date(t.starts_at), df = dayDiff(t.starts_at);
+  if (f.act && t.act !== f.act) return false;
+  if (f.day === 'today') return df === 0;
+  if (f.day === 'tomorrow') return df === 1;
+  if (f.day === 'weekend') return d.getDay() === 0 || d.getDay() === 6;
+  return true;
+}
+function mockBar() { return NET.mode() === 'mock' ? '<div class="mockbar">Пробный режим: столы только на этом телефоне</div>' : ''; }
+function offlineBar() { return S.offline ? '<div class="notice bad">Нет связи: показываю то, что успели загрузить.</div>' : ''; }
+function hintCard() {
+  if (lsGet('eb_hint')) return '';
+  return '<div class="card onb"><p><b>Сборы</b> — компания на игру или встречу. Занимай место. Набрался минимум — идём. Не набрался — стол отменится сам, платить заранее не нужно.</p><button class="iconbtn onbx" data-act="hintClose" aria-label="Закрыть подсказку">' + icon('x', 22) + '</button></div>';
+}
+function skelCards(n) { let h = '<div role="status" aria-label="Загружаю" class="stack" style="gap:12px">'; for (let i = 0; i < n; i++) h += '<div class="skel"></div>'; return h + '</div>'; }
+function screenFeed() {
+  const f = S.filter, empty = S.feed !== null && !S.feed.length && !S.offline;
+  let h = topbar('Куда идём', {}) + '<div class="page">' + mockBar() + offlineBar() + hintCard();
+  if (S.feed !== null && !empty && !(S.offline && !S.feed.length)) {
+    h += '<div class="chips fade" aria-label="День">' + chip('fDay', 'any', 'Все', f.day === 'any') + chip('fDay', 'today', 'Сегодня', f.day === 'today') + chip('fDay', 'tomorrow', 'Завтра', f.day === 'tomorrow') + chip('fDay', 'weekend', 'Выходные', f.day === 'weekend') + '</div>';
+    h += '<div class="chips fade" aria-label="Занятие">' + chip('fAct', '', 'Всё', !f.act) + CONFIG.acts.map(x => chip('fAct', x, x, f.act === x)).join('') + '</div>';
+  }
+  if (S.feed === null) {
+    h += S.feedErr || S.offline ? '<div class="card stack"><p>' + NO_NET + '</p><button class="btn" data-act="retry">Повторить</button></div>' : skelCards(3);
+  } else if (S.offline && !S.feed.length) {
+    h += '<div class="card stack"><p>' + NO_NET + '</p><button class="btn" data-act="retry">Повторить</button></div>';
+  } else if (empty) {
+    h += '<div class="hello">' + icon('calplus', 48) + '<h2>Пока тихо</h2><p>Столов ещё нет. Создай первый: выбери игру, место и время. Позови друзей по ссылке, остальные подтянутся.</p><button class="btn" data-act="nav" data-r="/create">Создать стол</button></div>';
+  } else {
+    const list = S.feed.filter(visible);
+    if (!list.length) h += '<div class="card empty stack"><h3>Под этот фильтр столов нет</h3><button class="lnk u" data-act="fReset">Показать все</button></div>';
+    let last = '';
+    list.forEach(t => { const dh = dayHead(t.starts_at); if (dh !== last) { h += '<h2 class="dayh">' + dh + '</h2>'; last = dh; } h += tableCard(t); });
+    h += '<div class="card stack"><h3>Не нашёл свой вечер?</h3><p class="muted">Создай стол: даже если ты один, другие могут присоединиться.</p><button class="btn" data-act="nav" data-r="/create">Создать стол</button></div>';
+  }
+  return h + '</div>' + nav('/');
+}
+
+function screenTable(code) {
+  const t = S.tables[code];
+  if (t === undefined) return topbar('Стол', { back: true }) + '<div class="page">' + (S.offline ? '<div class="card stack"><p>' + NO_NET + '</p><button class="btn" data-act="retry">Повторить</button></div>' : skelCards(2)) + '</div>';
+  if (t === 'none') return topbar('Стол', { back: true }) + '<div class="page"><div class="card empty stack"><h3>Такого стола нет</h3><p class="muted">Ссылка устарела или в ней опечатка.</p><button class="btn" data-act="nav" data-r="/">К ленте</button></div></div>';
+  const open = t.phase === 'open', mine = t.is_author, joined = t.joined, free = t.seats - t.going, waiting = open && joined && t.going < t.min;
+  let h = topbar('Стол', { back: true, menu: code }) + '<div class="page">' + offlineBar();
+  h += '<div class="stack" style="gap:8px">' + actTag(t.act) + '<h1>' + esc(titleOf(t)) + '</h1></div>';
+  // состояние
+  if (t.phase === 'cancelled') h += strip('bad', 'cross', 'Стол отменён', esc(dot(t.cancel_reason)) + ' Деньги не списывались, штрафа нет.');
+  else if (t.phase === 'past') h += strip('info', 'info', 'Встреча прошла', t.chat === 'open' ? 'Чат закроется через ' + timerSpan(t.starts_at + 27 * HOUR) + '.' : (joined || mine) ? 'Чат закрыт: прошло 24 часа после встречи.' : '');
+  else if (t.phase === 'started') h += strip('ok', 'check', 'Встреча идёт', joined || mine ? 'Хорошего вечера.' : 'Записаться уже нельзя.');
+  else if (mine) h += strip('ok', 'check', 'Это твой стол', t.going >= t.min ? 'Минимум набран, стол состоится.' : 'Нужно ещё ' + (t.min - t.going) + '. Позови друзей по ссылке.');
+  else if (joined) h += strip('ok', 'check', 'Место твоё', t.going >= t.min ? 'Минимум набран, стол состоится. Чат открыт.' : 'Ждём ещё ' + (t.min - t.going) + '. Чат откроется, когда наберётся минимум.');
+  else if (open) h += t.going >= t.min ? strip('ok', 'check', 'Минимум набран, стол состоится') : strip('warn', 'clock', 'Нужно ещё ' + (t.min - t.going) + '. Решим к ' + esc(atWhen(t.deadline)));
+  // когда, где, цена
+  h += '<div class="card facts"><div class="frow">' + icon('clock', 24) + '<div class="grow"><div class="t20">' + esc(whenText(t.starts_at)) + '</div></div></div>';
+  h += '<div class="frow">' + icon('pin', 24) + '<div class="grow"><div class="b">' + esc(t.venue) + '</div><div class="sub">' + (t.district ? esc(t.district) + ' район' : '') + (t.district && t.address ? ' · ' : '') + esc(t.address) + '</div><div class="sub2" style="margin-top:6px">' + icon('info', 20) + '<span>Место не проверено, добавил автор</span></div></div></div>';
+  h += '<div class="frow">' + icon('coin', 24) + '<div class="grow"><div class="b">' + (t.price == null ? 'Цену узнаем позже' : t.price > 0 ? t.price + ' BYN, платишь на месте' : 'Бесплатно') + '</div><div class="sub">В приложении платить не нужно.</div></div></div></div>';
+  // сколько идёт
+  const pct = Math.min(100, Math.round(t.going / t.seats * 100)), mp = Math.round(t.min / t.seats * 100), cancelled = t.phase === 'cancelled';
+  h += '<div class="card stack"><div class="row sp wrap"><span class="t18">' + (cancelled ? 'Записалось ' : 'Идут ') + t.going + ' из ' + t.seats + '</span>' + (cancelled ? '' : pill(t)) + '</div>';
+  if (!cancelled) {
+    h += '<div class="bar" role="img" aria-label="Занято ' + t.going + ' из ' + t.seats + ', минимум ' + t.min + '"><i class="' + (t.going >= t.min ? '' : 'low') + '" style="width:' + pct + '%"></i><b style="left:calc(' + mp + '% - 1px)"></b></div>';
+    h += '<div class="minl" style="margin-left:' + Math.min(mp, 70) + '%">минимум ' + t.min + '</div>';
+  }
+  if (open && t.going < t.min) h += '<div class="notice warn">Если к ' + esc(atWhen(t.deadline)) + ' наберётся меньше ' + t.min + ', стол отменится сам. Деньги не списываются. До решения: ' + timerSpan(t.deadline) + '</div>';
+  h += '</div>';
+  // кто идёт
+  h += '<div class="card stack"><h2>' + (waiting ? 'Зал ожидания' : 'Кто идёт') + '</h2>' + (waiting ? '<p>Нужно ещё <b>' + (t.min - t.going) + '</b>. Чат откроется, когда наберётся минимум.</p>' : '');
+  h += t.people.map(p => '<div class="person">' + av(p.name, 40) + '<span class="grow t18">' + esc(p.me ? p.name + ' (ты)' : p.name) + '</span>' + (p.author ? '<span class="pill grey">автор</span>' : '') + '</div>').join('') + '</div>';
+  if (t.descr) h += '<div class="card stack"><h2>О встрече</h2><p>' + esc(t.descr) + '</p></div>';
+  h += '<div class="card stack"><h3>Правила стола</h3><ul class="rules"><li>Всем 18 и больше. В чате только имена.</li><li>Встречаемся в людном месте. Домой не ходим и не зовём.</li><li>Телефоны и ссылки — не раньше встречи.</li><li>Не можешь прийти — выйди из стола заранее.</li></ul></div>';
+  if (open) h += '<button class="btn sec" data-act="share" data-code="' + code + '">' + icon('share', 22) + 'Позвать в стол</button>';
+  if (open && joined && !mine) h += '<button class="btn ghost" data-act="leaveAsk" data-code="' + code + '">Выйти из стола</button>';
+  if (open && mine) h += '<button class="btn ghost" data-act="cancelAsk" data-code="' + code + '">Отменить стол</button>';
+  h += '</div>';
+  // нижняя кнопка
+  let cta = '';
+  if (t.phase === 'cancelled') cta = '<button class="btn" data-act="nav" data-r="/">Найти другой стол</button>';
+  else if (open) {
+    if (t.chat === 'open') cta = '<button class="btn" data-act="chat" data-code="' + code + '">Открыть чат</button>';
+    else if (joined) cta = '<button class="btn off" data-act="noop" disabled>Чат откроется при ' + t.min + ' людях</button>';
+    else if (free <= 0) cta = '<button class="btn off" data-act="noop" disabled>Мест нет</button>';
+    else cta = '<button class="btn" data-act="join" data-code="' + code + '">Занять место</button>';
+  } else if (t.chat === 'open') cta = '<button class="btn sec" data-act="chat" data-code="' + code + '">Открыть чат</button>';
+  else if (t.phase === 'started' && !joined) cta = '<button class="btn" data-act="nav" data-r="/">К ленте</button>';
+  if (cta) h += '<div class="cta">' + cta + '</div>';
+  return h;
+}
+
+/* ---------- чат ---------- */
+function screenChat(code) {
+  const t = S.tables[code], c = S.chat[code];
+  const title = t && t !== 'none' ? t.act + ': чат' : 'Чат стола';
+  let h = topbar(title, { back: true }) + '<div class="page">';
+  if (!c || !c.status) h += skelCards(2);
+  else if (c.status === 'chat_wait') h += '<div class="card stack"><h2>Зал ожидания</h2><p>Чат откроется, когда наберётся ' + (t && t !== 'none' ? t.min : 'минимум') + '. Нужно ещё ' + c.need + '.</p></div>';
+  else if (c.status === 'chat_closed') h += '<div class="card stack"><h2>Чат закрыт</h2><p>Он закрывается через 24 часа после конца встречи.</p></div>';
+  else if (c.status === 'not_member' || c.status === 'forbidden' || c.status === 'no_person') h += '<div class="card stack"><h2>Чат только для тех, кто идёт</h2><p>Займи место за столом, и чат откроется, когда наберётся минимум.</p></div>';
+  else if (c.status === 'not_found') h += '<div class="card stack"><h2>Такого стола нет</h2></div>';
+  else if (c.status === 'ok') h += '<div class="pinned">Телефоны и ссылки — не раньше встречи.</div><div class="chat" id="chatlist" aria-live="polite"></div>';
+  else h += '<div class="card stack"><p>' + NO_NET + '</p><button class="btn" data-act="retry">Повторить</button></div>';
+  h += '</div>';
+  if (c && c.status === 'ok') h += '<div class="cta"><div class="chatin"><input id="chatinput" maxlength="500" aria-label="Сообщение" placeholder="Написать в чат" autocomplete="off" enterkeyhint="send"><button class="btn send" data-act="say" aria-label="Отправить">' + icon('send', 24) + '</button></div></div>';
+  return h;
+}
+function paintChat(stick) {
+  const el = $('#chatlist'), r = route(), c = S.chat[r.id]; if (!el || !c) return;
+  const near = (window.innerHeight + window.scrollY) >= document.body.scrollHeight - 140;
+  el.innerHTML = c.msgs.length ? c.msgs.map(m => '<div class="msg' + (m.mine ? ' me' : '') + '">' + (m.mine ? '' : av(m.name, 36)) + '<div class="bub">' + (m.mine ? '' : '<span class="nm">' + esc(m.name) + '</span>') + esc(m.text) + '</div></div>').join('') : '<div class="muted ctn">Пока тишина. Напиши первым: привет и во сколько придёшь.</div>';
+  if (stick === 'first' || (stick && near)) window.scrollTo(0, document.body.scrollHeight);
+}
+
+/* ---------- мои ---------- */
+function miniCard(t, extra) {
+  return '<button class="card feedcard" data-act="open" data-code="' + t.code + '" style="--c:' + CONFIG.colors[t.act] + '"><div class="row sp"><span class="t18">' + esc(whenText(t.starts_at)) + '</span>' + (t.phase === 'cancelled' ? '' : pill(t)) + '</div><div class="row sp" style="gap:8px"><div class="t18 clamp2 grow">' + esc(t.act) + '</div>' + (t.phase === 'open' || t.phase === 'started' ? (t.is_author ? '<span class="pill mine">Твой стол</span>' : t.joined ? '<span class="pill mine">Ты идёшь</span>' : '') : '') + '</div><div class="line1 muted">' + esc(t.venue) + '</div>' + (extra || '') + '</button>';
+}
+function screenMy() {
+  const all = S.my;
+ let tab = S.myTab;
+  if (all && !S.myTabSet) { const act0 = t => t.phase === 'open' || t.phase === 'started'; tab = all.some(t => (t.joined || t.is_author) && act0(t)) ? 'going' : all.some(t => t.is_author) ? 'mine' : 'going'; }
+  const seg = '<div class="seg" role="group" aria-label="Раздел">' + [['going', 'Иду'], ['mine', 'Мои столы'], ['past', 'Прошли']].map(x => '<button class="' + (tab === x[0] ? 'on' : '') + '" data-act="tab" data-v="' + x[0] + '" aria-pressed="' + (tab === x[0]) + '">' + x[1] + '</button>').join('') + '</div>';
+  let h = topbar('Мои', {}) + '<div class="page">' + offlineBar() + seg;
+  if (all === null) h += S.offline ? '<div class="card stack"><p>' + NO_NET + '</p><button class="btn" data-act="retry">Повторить</button></div>' : '<div class="card empty muted">Загружаю…</div>';
+  else {
+    const act = t => t.phase === 'open' || t.phase === 'started', done = t => t.phase === 'past' || t.phase === 'cancelled';
+    const going = all.filter(t => (t.joined || t.is_author) && act(t)).sort((a, b) => a.starts_at - b.starts_at);
+    const mine = all.filter(t => t.is_author).sort((a, b) => (act(b) - act(a)) || (act(a) ? a.starts_at - b.starts_at : b.starts_at - a.starts_at));
+    const past = all.filter(done).sort((a, b) => b.starts_at - a.starts_at);
+    const list = tab === 'going' ? going : tab === 'mine' ? mine : past;
+    if (!list.length) {
+      h += '<div class="card empty stack"><h3>' + (tab === 'going' ? 'Пока никуда не идёшь' : tab === 'mine' ? 'Ты ещё не создавал столы' : 'Прошедших столов пока нет') + '</h3>' + (tab === 'past' ? '' : '<button class="btn" data-act="nav" data-r="' + (tab === 'going' ? '/' : '/create') + '">' + (tab === 'going' ? 'Найти стол' : 'Создать стол') + '</button>') + '</div>';
+    }
+    list.forEach(t => {
+      let x = '';
+      if (t.phase === 'cancelled') x = '<span class="tag" style="background:var(--bad-soft);color:var(--bad)">Отменён</span><div class="muted">' + esc(dot(t.cancel_reason)) + '</div>';
+      else if (t.phase === 'past') x = '<span class="tag" style="background:#efe9e0;color:var(--muted)">Прошла</span>';
+      else if (t.phase === 'started') x = '<span class="tag" style="background:var(--ok-soft);color:var(--ok)">Идёт сейчас</span>';
+      if (t.phase === 'open' && tab === 'mine') x = '<div class="muted">' + (t.going >= t.min ? 'Состоится' : 'Решим к ' + esc(atWhen(t.deadline))) + '</div>';
+      h += miniCard(t, x);
+    });
+  }
+  return h + '</div>' + nav('/my');
+}
+
+/* ---------- профиль ---------- */
+function screenProfile() {
+  let h = topbar('Профиль', {}) + '<div class="page">' + offlineBar();
+  if (S.me) {
+    h += '<div class="card stack"><div class="row">' + av(S.me.name, 56) + '<div class="grow"><div class="t20">' + esc(S.me.name) + '</div><div class="muted">' + S.me.age + ' ' + pl(S.me.age, ['год', 'года', 'лет']) + '</div></div></div>' + (S.me.nick ? '<div><span class="muted">Как зовут в игре:</span> <b>' + esc(S.me.nick) + '</b></div>' : '') + '<button class="btn sec" data-act="editProfile">Изменить</button></div>';
+    h += '<div class="card stack"><h3>Мои данные</h3><p class="muted">Имя, возраст и сообщения чата видят только участники твоих столов. Удалить всё можно в любой момент.</p><button class="btn sec danger" data-act="delAsk">Удалить мои данные</button></div>';
+  } else h += '<div class="card stack"><h3>Профиля пока нет</h3><p class="muted">Он появится, когда ты займёшь место за столом или создашь свой. Это занимает полминуты.</p><button class="btn" data-act="nav" data-r="/">Выбрать стол</button></div>';
+  h += '<div class="card stack"><h3>Как это работает</h3><ol class="steps"><li>Выбери стол и займи место.</li><li>Набралось минимум к сроку решения — стол состоится. Нет — отменится сам, без штрафа.</li><li>Платить заранее не нужно: расходы на месте, у каждого свои.</li></ol></div>';
+  h += '<div class="card stack"><h3>О сервисе</h3><p class="muted">«' + esc(CONFIG.appName) + '»: компания на вечер. Столы создают люди, мы места не проверяем. Всем 18+, встречи в людных местах.</p></div>';
+  return h + '</div>' + nav('/me');
+}
+
+/* ---------- создание ---------- */
+function newDraft() { return { step: 0, act: '', venue: '', district: '', address: '', crowded: false, off: -1, time: '', seats: 8, min: 6, price: null, descr: '' }; }
+function recentVenues() { try { const a = JSON.parse(lsGet('eb_venues') || '[]'); return Array.isArray(a) ? a.filter(x => typeof x === 'string').slice(0, 3) : []; } catch (_) { return []; } }
+function rememberVenue(v) { const a = [v].concat(recentVenues().filter(x => x !== v)).slice(0, 3); lsSet('eb_venues', JSON.stringify(a)); }
+function draftStart(d) { const x = day0(nowMs() + d.off * 86400000), p = d.time.split(':'); x.setHours(+p[0], +p[1], 0, 0); return +x; }
+function draftHours(d) { return (draftStart(d) - nowMs()) / HOUR; }
+function draftLead(d) { return d.off >= 0 && /^\d\d:\d\d$/.test(d.time) ? leadFor(draftHours(d)) : 0; }
+function stepWhy(d) {
+  switch (d.step) {
+    case 0: return d.act ? '' : 'Выбери занятие';
+    case 1: return d.venue.trim().length < 2 ? 'Напиши название места' : !d.crowded ? 'Поставь галочку: место людное' : '';
+    case 2: return d.off < 0 ? 'Выбери день' : !/^\d\d:\d\d$/.test(d.time) ? 'Выбери время' : draftLead(d) === 0 ? 'Меньше чем за 6 часов до начала создавать нельзя' : '';
+    default: return '';
+  }
+}
+function decLine(d) {
+  const lead = draftLead(d); if (!lead) return '';
+  return 'К ' + atWhen(draftStart(d) - lead * HOUR) + ' нужно набрать минимум ' + d.min + ' ' + pl(d.min, ['человек', 'человека', 'человек']) + ', иначе стол отменится сам. Платить заранее не нужно.';
+}
+function screenCreate() {
+  if (!S.draft) S.draft = newDraft();
+  const d = S.draft, why = stepWhy(d), N = 6;
+  let h = topbar('Новый стол', { back: true }) + '<div class="page">';
+  h += '<div class="step" aria-hidden="true">' + [0, 1, 2, 3, 4, 5].map(i => '<i class="' + (i <= d.step ? 'on' : '') + '"></i>').join('') + '</div><div class="row sp"><span class="muted">Шаг ' + (d.step + 1) + ' из ' + N + '</span>' + (d.act ? '<button class="lnk" data-act="cRestart">Начать сначала</button>' : '') + '</div>';
+  if (d.step === 0) {
+    h += '<h2>Куда идём?</h2><div class="tiles">' + CONFIG.acts.map(x => '<button class="tile' + (d.act === x ? ' on' : '') + '" style="background:' + CONFIG.colors[x] + '" data-act="cAct" data-v="' + x + '" aria-pressed="' + (d.act === x) + '">' + x + '</button>').join('') + '</div>';
+  } else if (d.step === 1) {
+    h += '<h2>Где встретимся?</h2><p class="muted">Своё публичное место: кафе, клуб, игровая, парк.</p><div class="stack">';
+    h += '<label class="lab">Название места (до 40 знаков)<input data-bind="venue" maxlength="40" placeholder="Например: кафе «Угол»" value="' + esc(d.venue) + '"></label>';
+    const rv = recentVenues(); if (rv.length) h += '<div class="muted">Недавние места</div><div class="venue-chips">' + rv.map(v => '<button class="chip" data-act="cVenue" data-v="' + esc(v) + '">' + esc(v) + '</button>').join('') + '</div>';
+    h += '<label class="lab">Район<select data-bind="district"><option value="">Не указывать</option>' + CONFIG.districts.map(x => '<option' + (d.district === x ? ' selected' : '') + '>' + x + '</option>').join('') + '</select></label>';
+    h += '<label class="lab">Адрес (необязательно)<input data-bind="address" maxlength="80" placeholder="Улица и дом" value="' + esc(d.address) + '"></label>';
+    h += '<button class="check' + (d.crowded ? ' on' : '') + '" data-act="cCrowded" role="checkbox" aria-checked="' + d.crowded + '"><span class="bx">' + (d.crowded ? '&#10003;' : '') + '</span><span>Это людное место: кафе, клуб, игровая. Не квартира.</span></button>';
+    h += '<div class="notice warn">Мы места не проверяем. Домой не зови: только людные места.</div></div>';
+  } else if (d.step === 2) {
+    h += '<h2>Когда?</h2><div class="chips wrapped">';
+    for (let i = 0; i < 14; i++) { const dt = new Date(day0(nowMs() + i * 86400000)); h += '<button class="chip' + (d.off === i ? ' on' : '') + '" data-act="cDay" data-v="' + i + '">' + (i === 0 ? 'Сегодня' : i === 1 ? 'Завтра' : WD[dt.getDay()] + ' ' + dt.getDate()) + '</button>'; }
+    h += '</div><h3>Во сколько?</h3><div class="muted">Серое время недоступно: до начала меньше 6 часов.</div><div class="chips wrapped">' + CONFIG.times.map(t => { const bad = d.off >= 0 && (() => { const x = Object.assign({}, d, { time: t }); return draftHours(x) < 6; })(); return '<button class="chip' + (d.time === t ? ' on' : '') + (bad ? ' dis' : '') + '"' + (bad ? ' disabled' : '') + ' data-act="cTime" data-v="' + t + '">' + t + '</button>'; }).join('') + '</div>';
+    if (draftLead(d)) h += '<div class="notice info">Решение о столе: ' + esc(atWhen(draftStart(d) - draftLead(d) * HOUR)) + '. К этому времени нужно набрать минимум.</div>';
+    h += '<label class="lab">Или своё время<input type="time" data-bind="time" value="' + esc(/^\d\d:\d\d$/.test(d.time) ? d.time : '') + '"></label>';
+  } else if (d.step === 3) {
+    h += '<h2>Сколько людей и цена</h2><div class="card stack"><div class="b">Сколько мест всего (с тобой)</div><div class="stepper"><button data-act="cSeats" data-v="-1" aria-label="Меньше">&#8722;</button><b>' + d.seats + '</b><button data-act="cSeats" data-v="1" aria-label="Больше">+</button></div><div class="muted">От 4 до 10 мест.</div></div>';
+    h += '<div class="card stack"><div class="b">Минимум, чтобы стол состоялся</div><div class="stepper"><button data-act="cMin" data-v="-1" aria-label="Меньше">&#8722;</button><b>' + d.min + '</b><button data-act="cMin" data-v="1" aria-label="Больше">+</button></div><div class="muted">' + esc(decLine(d)) + '</div></div>';
+    h += '<div class="card stack"><div class="b">Сколько стоит с человека</div><div class="chips wrapped">' + CONFIG.prices.map(p => '<button class="chip' + (d.price === p ? ' on' : '') + '" data-act="cPrice" data-v="' + p + '">' + (p ? p + ' BYN' : 'Бесплатно') + '</button>').join('') + '<button class="chip' + (d.price === null ? ' on' : '') + '" data-act="cPrice" data-v="null">Узнаем позже</button></div><div class="muted">Платят на месте, не в приложении.</div></div>';
+  } else if (d.step === 4) {
+    h += '<h2>Пара слов о встрече</h2><textarea data-bind="descr" maxlength="200" aria-label="Пара слов" placeholder="Кого ищешь и что будет">' + esc(d.descr) + '</textarea><div class="chips wrapped">' + ['Новичкам рады', 'Правила объясню на месте', 'Приходи за 15 минут'].map(t => '<button class="chip" data-act="cQuick" data-t="' + t + '">' + t + '</button>').join('') + '</div>';
+    h += '<div class="card stack"><h3>Правила стола</h3><ul class="rules"><li>Всем 18 и больше.</li><li>Людное место.</li><li>В чате только имена. Телефоны и ссылки — не раньше встречи.</li></ul></div>';
+  } else {
+    const fake = { code: 'preview', act: d.act, starts_at: draftStart(d), venue: d.venue.trim(), district: d.district, address: d.address, price: d.price, seats: d.seats, min: d.min, going: 1, people: [{ name: S.me ? S.me.name : (S.tgName || null), me: true, author: true }], phase: 'open', is_author: true, joined: true, deadline: draftStart(d) - draftLead(d) * HOUR };
+    h += '<h2>Так увидят твой стол</h2><div class="muted">Карточка в ленте:</div>' + tableCard(fake).replace('data-act="open"', 'data-act="noop"') + '<div class="notice warn">' + esc(decLine(d)) + '</div>' + (d.descr.trim() ? '<div class="card"><p>' + esc(d.descr) + '</p></div>' : '');
+  }
+  const last = d.step === 5;
+  if (d.step === 0) return h + '</div>';
+  h += '</div><div class="cta">' + (why ? '<div class="why">' + esc(why) + '</div>' : '') + '<div class="cols">' + (d.step > 0 ? '<button class="btn sec" data-act="cPrev">Назад</button>' : '<span></span>') + '<button class="btn' + (why ? ' off' : '') + '" data-act="' + (last ? 'cPublish' : 'cNext') + '">' + (last ? 'Опубликовать' : 'Дальше') + '</button></div></div>';
+  return h;
+}
+
+/* ---------- шторки ---------- */
+const CONSENT = 'Я согласен(на) на обработку данных: сервис «' + CONFIG.appName + '» хранит моё имя, возраст, ник в игре и сообщения в чате стола, чтобы записать меня на стол и показать участникам. Данные лежат на сервере в Ирландии (это передача за границу) и хранятся, пока я их не удалю: «Профиль» → «Удалить мои данные». Сообщения чата стираются через 30 дней после закрытия чата. Паспорт, фото, телефон и другое личное сервис не спрашивает.';
+const REASONS = ['Грубость или оскорбления', 'Просят деньги или перевод', 'Подозрение на обман', 'Нарушает правила стола', 'Другое'];
+function renderSheet() {
+  const sh = ui.sheet; let h = '';
+  if (sh) {
+    h = '<div class="sheetbg' + (ui.sheetFresh ? ' in' : '') + '" data-act="closeSheet"><div class="sheet' + (sh.type === 'profile' ? ' pf' : '') + '" role="dialog" aria-modal="true">'; ui.sheetFresh = false;
+    if (sh.type === 'profile') {
+      const p = ui.pf;
+      h += '<div class="sbody"><h2>' + (sh.then ? 'Коротко о тебе' : 'Профиль') + '</h2><p class="muted">Один раз. Дальше всё одним нажатием.</p>';
+      h += '<label class="lab">Имя<input data-bind="pf.name" maxlength="24" autocomplete="off" autocapitalize="words" value="' + esc(p.name) + '"></label>';
+      h += '<label class="lab">Возраст (18 и больше)<input data-bind="pf.age" type="number" inputmode="numeric" autocomplete="off" min="18" max="99" value="' + esc(p.age) + '"></label>';
+      h += '<label class="lab">Как звать в игре (необязательно)<input data-bind="pf.nick" maxlength="24" autocomplete="off" value="' + esc(p.nick) + '"></label>';
+      h += '<button class="check' + (p.consent ? ' on' : '') + '" data-act="consent" role="checkbox" aria-checked="' + p.consent + '"><span class="bx">' + (p.consent ? '&#10003;' : '') + '</span><span>Согласен(на) на обработку данных</span></button>';
+      h += '<button class="lnk u" data-act="consentMore" aria-expanded="' + !!sh.more + '">' + (sh.more ? 'Свернуть' : 'Что именно хранится') + '</button>' + (sh.more ? '<p class="muted" id="consenttext">' + esc(CONSENT) + '</p>' : '') + '</div>';
+      h += '<div class="sact">' + (sh.err ? '<div class="notice bad" role="alert">' + esc(sh.err) + '</div>' : '');
+      h += '<button class="btn' + (sh.busy ? ' off' : '') + '" data-act="saveProfile">' + (sh.then === 'join' ? 'Сохранить и занять место' : sh.then === 'create' ? 'Сохранить и опубликовать' : 'Сохранить') + '</button><button class="btn ghost" data-act="closeSheet">Отмена</button></div>';
+    } else if (sh.type === 'report') {
+      h += '<h2>Пожаловаться на стол</h2><p class="muted">Что случилось? Автор не узнает, кто пожаловался.</p><div class="stack">' + REASONS.map(r => '<button class="opt' + (ui.reason === r ? ' on' : '') + '" data-act="repReason" data-v="' + r + '">' + r + '</button>').join('') + '</div><div class="why">' + (ui.reason ? '' : 'Выбери причину') + '</div><button class="btn' + (ui.reason ? '' : ' off') + '" data-act="repSend" data-code="' + sh.code + '">Отправить жалобу</button><button class="btn ghost" data-act="closeSheet">Отмена</button>';
+    } else if (sh.type === 'menu') {
+      h += '<h2>Стол</h2><button class="btn sec" data-act="report" data-code="' + sh.code + '">Пожаловаться на стол</button><button class="btn ghost" data-act="closeSheet">Закрыть</button>';
+    } else if (sh.type === 'confirm') {
+      h += '<h2>' + esc(sh.title) + '</h2><p>' + esc(sh.text) + '</p><button class="btn bad" data-act="' + sh.yesAct + '" data-code="' + esc(sh.code || '') + '">' + esc(sh.yes) + '</button><button class="btn sec" data-act="closeSheet">' + esc(sh.no || 'Нет, оставить') + '</button>';
+    }
+    h += '</div></div>';
+  }
+  $('#sheet').innerHTML = h;
+}
+function openSheet(s) { ui.sheet = s; ui.sheetFresh = true; clearTimeout(ui.toastT); $('#toast').innerHTML = ''; renderSheet(); }
+function closeSheet() { ui.sheet = null; renderSheet(); }
+function clearToast() { clearTimeout(ui.toastT); const el = $('#toast'); if (el) el.innerHTML = ''; }
+function toast(msg) {
+  const el = $('#toast'); el.innerHTML = '<div class="toast" role="status">' + esc(msg) + '</div>';
+  clearTimeout(ui.toastT); ui.toastT = setTimeout(() => { el.innerHTML = ''; }, 3600);
+}
+
+/* ============================ РОУТЕР ============================ */
+function render() {
+  const r = route(); let h = '', nonav = false;
+  switch (r.n) {
+    case 't': h = screenTable(r.id); nonav = true; break;
+    case 'create': h = screenCreate(); nonav = true; break;
+    case 'chat': h = screenChat(r.id); nonav = true; break;
+    case 'my': h = screenMy(); break;
+    case 'me': h = screenProfile(); break;
+    default: h = screenFeed();
+  }
+  const app = $('#app');
+  app.className = (nonav ? 'nonav' : '') + (r.n === 'chat' ? ' chatpg' : '');
+  app.innerHTML = h;
+  ui.sig = sigOf();
+  if (ui.lastHash !== location.hash) { window.scrollTo(0, 0); ui.lastHash = location.hash; if (r.n === 'chat') ui.chatFirst = true; }
+  if (r.n === 'chat') { paintChat(ui.chatFirst ? 'first' : false); const c = S.chat[r.id]; if (c && c.status === 'ok') ui.chatFirst = false; }
+  tgBack(r.n === 't' || r.n === 'chat' || r.n === 'create');
+  document.title = CONFIG.appName + ': компания на мероприятия';
+}
+window.addEventListener('hashchange', () => {
+  const r = route();
+  if (r.n === 'feed') ui.from = '/'; else if (r.n === 'my') ui.from = '/my';
+  render(); refresh(true);
+  if (r.n === 'chat') loadChat(r.id, true).then(() => { if (route().n === 'chat') render(); }).catch(() => {});
+});
+
+/* ============================ ДЕЙСТВИЯ ============================ */
+function guarded(fn) { return Promise.resolve().then(fn).catch(() => { toast(NO_NET); render(); }); }
+function ensureProfile(then) {
+  if (S.me) return true;
+  ui.pf = { name: S.tgName || '', age: '', nick: '', consent: false };
+  openSheet({ type: 'profile', then }); return false;
+}
+async function doJoin(code) {
+  const r = await api('eb_join', { p_code: code });
+  if (r.status === 'ok') { S.tables[code] = r.table; S.my = null; ui.last = {}; toast('Место твоё'); render(); }
+  else if (r.status === 'no_person') { S.me = null; ensureProfile('join'); }
+  else { toast(statusText(r.status)); await loadTable(code); render(); }
+}
+async function doCreate() {
+  const d = S.draft, T = { act: d.act, starts_at: draftStart(d), venue: d.venue.trim(), district: d.district, address: d.address.trim(), price: d.price, seats: d.seats, min: d.min, descr: d.descr.trim(), crowded: d.crowded };
+  const r = await api('eb_table_create', { p_table: T });
+  if (r.status === 'ok') { rememberVenue(T.venue); S.draft = null; S.my = null; ui.last = {}; toast('Стол создан. Позови людей по ссылке.'); go('/t/' + r.code); }
+  else if (r.status === 'no_person') { S.me = null; ensureProfile('create'); }
+  else toast(statusText(r.status));
+}
+function shareLink(code) {
+  return CONFIG.tgAppLink ? CONFIG.tgAppLink + '?startapp=t' + code : location.origin + location.pathname + '?t=' + code + (NET.explicit ? '&net=mock' : '');
+}
+function doShare(code) {
+  const t = S.tables[code], link = shareLink(code), text = t && t !== 'none' ? 'Идём: ' + t.act + ', ' + whenText(t.starts_at) + '. Занимай место:' : 'Идём вместе. Занимай место:';
+  if (TG.app && CONFIG.tgAppLink && TG.app.openTelegramLink) { try { TG.app.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(text)); return; } catch (_) {} }
+  if (navigator.share && !NET.explicit) { navigator.share({ text: text, url: link }).catch(() => {}); return; }
+  const done = () => toast('Ссылка скопирована: ' + link);
+  try { navigator.clipboard.writeText(link).then(done, () => toast('Ссылка: ' + link)); } catch (_) { toast('Ссылка: ' + link); }
+  ui.lastShare = link;
+}
+const A = {
+  noop() {},
+  back() { goBack(); },
+  nav(el) { go(el.dataset.r); },
+  open(el) { go('/t/' + el.dataset.code); },
+  retry() { S.offline = false; ui.last = {}; refresh(true); },
+  fDay(el) { S.filter.day = el.dataset.v; render(); },
+  fAct(el) { S.filter.act = el.dataset.v; render(); },
+  fReset() { S.filter = { day: 'any', act: '' }; render(); },
+  tab(el) { S.myTab = el.dataset.v; S.myTabSet = true; render(); },
+  join(el) { const c = el.dataset.code; if (ensureProfile('join')) { el.disabled = true; el.classList.add('off'); el.textContent = 'Занимаю…'; guarded(() => doJoin(c)); } },
+  leaveAsk(el) { openSheet({ type: 'confirm', title: 'Выйти из стола?', text: 'Место освободится для других. Вернуться можно, если места ещё будут.', yes: 'Выйти', yesAct: 'leave', code: el.dataset.code }); },
+  leave(el) { const c = el.dataset.code; closeSheet(); guarded(async () => { const r = await api('eb_leave', { p_code: c }); if (r.status === 'ok') { S.tables[c] = r.table; S.my = null; toast('Ты вышел из стола'); render(); } else { toast(statusText(r.status)); await loadTable(c); render(); } }); },
+  cancelAsk(el) { openSheet({ type: 'confirm', title: 'Отменить стол?', text: 'Все, кто записался, увидят, что стол отменён. Это нельзя вернуть.', yes: 'Отменить стол', yesAct: 'cancel', code: el.dataset.code }); },
+  cancel(el) { const c = el.dataset.code; closeSheet(); guarded(async () => { const r = await api('eb_table_cancel', { p_code: c }); if (r.status === 'ok') { S.my = null; ui.last = {}; toast('Стол отменён'); } else toast(statusText(r.status)); await loadTable(c); render(); }); },
+  share(el) { doShare(el.dataset.code); },
+  chat(el) { go('/chat/' + el.dataset.code); },
+  menu(el) { openSheet({ type: 'menu', code: el.dataset.code }); },
+  report(el) { ui.reason = ''; openSheet({ type: 'report', code: el.dataset.code }); },
+  repReason(el) { ui.reason = el.dataset.v; renderSheet(); },
+  repSend(el) {
+    if (!ui.reason) return; const c = el.dataset.code, why = ui.reason;
+    if (!S.me) { closeSheet(); toast('Чтобы пожаловаться, нужен профиль: займи место за столом.'); return; }
+    closeSheet(); guarded(async () => { const r = await api('eb_report', { p_code: c, p_reason: why }); toast(r.status === 'ok' ? 'Жалоба отправлена. Спасибо.' : statusText(r.status)); });
+  },
+  closeSheet(el, ev) { if (ev && el.classList.contains('sheetbg') && ev.target.closest('.sheet')) return; closeSheet(); },
+  consent() { ui.pf.consent = !ui.pf.consent; renderSheet(); },
+  consentMore() { if (ui.sheet) { ui.sheet.more = !ui.sheet.more; renderSheet(); if (ui.sheet.more) { const t = $('#consenttext'), b = $('.sbody'); if (t && b) b.scrollTo({ top: Math.max(0, t.getBoundingClientRect().top - b.getBoundingClientRect().top + b.scrollTop - 8), behavior: 'smooth' }); } } },
+  editProfile() { ui.pf = { name: S.me.name, age: String(S.me.age), nick: S.me.nick || '', consent: true }; openSheet({ type: 'profile', then: '' }); },
+  saveProfile() {
+    const sh = ui.sheet, p = ui.pf; if (!sh || sh.busy) return;
+    const age = parseInt(p.age, 10);
+    const err = cleanName(p.name).length < 2 ? 'Напиши имя: от 2 знаков.' : !(age >= 18 && age <= 99) ? 'Возраст: число от 18.' : !p.consent ? 'Нужна галочка согласия на данные.' : '';
+    if (err) { sh.err = err; renderSheet(); return; }
+    sh.busy = true; sh.err = '';
+    api('eb_profile_save', { p_name: cleanName(p.name), p_age: age, p_nick: String(p.nick || '').trim(), p_consent: true }).then(r => {
+      sh.busy = false;
+      if (r.status !== 'ok') { sh.err = statusText(r.status); renderSheet(); return; }
+      S.me = r.me; const then = sh.then, code = route().id; closeSheet();
+      if (then === 'join') guarded(() => doJoin(code)); else if (then === 'create') guarded(doCreate); else { toast('Сохранено'); render(); }
+    }, () => { sh.busy = false; sh.err = NO_NET; renderSheet(); });
+  },
+  delAsk() { openSheet({ type: 'confirm', title: 'Удалить мои данные?', text: 'Профиль сотрётся, ты выйдешь из будущих столов, а твои будущие столы отменятся. Это нельзя вернуть.', yes: 'Да, удалить всё', no: 'Не удалять', yesAct: 'del' }); },
+  del() {
+    closeSheet();
+    guarded(async () => {
+      const r = await api('eb_delete_me');
+      if (r.status === 'ok' || r.status === 'no_person') { meReset(); S.me = null; S.my = null; S.feed = null; S.tables = {}; S.chat = {}; S.draft = null; toast('Данные удалены'); go('/'); refresh(true); }
+      else toast(statusText(r.status));
+    });
+  },
+  say() {
+    const inp = $('#chatinput'), code = route().id; if (!inp || ui.sending) return;
+    const text = inp.value.trim(); if (!text) { toast('Напиши сообщение'); return; }
+    ui.sending = true;
+    api('eb_chat_send', { p_code: code, p_text: text }).then(async r => {
+      if (r.status === 'ok') { inp.value = ''; await loadChat(code, false); paintChat('first'); }
+      else { toast(statusText(r.status)); if (r.status === 'chat_closed' || r.status === 'chat_wait') { await loadChat(code, false); render(); } }
+    }, () => toast(NO_NET)).then(() => { ui.sending = false; });
+  },
+  /* создание */
+  cAct(el) { const d = S.draft, v = el.dataset.v; if (d.act !== v) { d.act = v; const sd = CONFIG.seatsDef[v] || [8, 6]; d.seats = sd[0]; d.min = sd[1]; } clearToast(); d.step = 1; render(); window.scrollTo(0, 0); },
+  cVenue(el) { S.draft.venue = el.dataset.v; render(); },
+  hintClose() { lsSet('eb_hint', '1'); render(); },
+  cNext() { const d = S.draft; if (stepWhy(d)) { toast(stepWhy(d)); return; } clearToast(); d.step++; render(); window.scrollTo(0, 0); },
+  cPrev() { clearToast(); S.draft.step = Math.max(0, S.draft.step - 1); render(); window.scrollTo(0, 0); },
+  cRestart() { S.draft = newDraft(); render(); },
+  cCrowded() { S.draft.crowded = !S.draft.crowded; render(); },
+  cDay(el) { const d = S.draft; d.off = +el.dataset.v; if (d.time && draftHours(d) < 6) d.time = ''; render(); },
+  cTime(el) { S.draft.time = el.dataset.v; render(); },
+  cSeats(el) { const d = S.draft; d.seats = Math.max(4, Math.min(10, d.seats + +el.dataset.v)); if (d.min > d.seats) d.min = d.seats; render(); },
+  cMin(el) { const d = S.draft; d.min = Math.max(3, Math.min(d.seats, d.min + +el.dataset.v)); render(); },
+  cPrice(el) { S.draft.price = el.dataset.v === 'null' ? null : +el.dataset.v; render(); },
+  cQuick(el) { const d = S.draft, t = el.dataset.t; d.descr = d.descr ? (d.descr + '. ' + t).slice(0, 200) : t; render(); },
+  cPublish() { if (ensureProfile('create')) guarded(doCreate); }
+};
+document.addEventListener('click', ev => {
+  const el = ev.target.closest('[data-act]'); if (!el) return;
+  const f = A[el.dataset.act]; if (f) f(el, ev);
+});
+document.addEventListener('input', ev => {
+  const k = ev.target && ev.target.dataset && ev.target.dataset.bind; if (!k) return;
+  if (k.indexOf('pf.') === 0) ui.pf[k.slice(3)] = ev.target.value;
+  else if (S.draft) { S.draft[k] = ev.target.value; if (k === 'time' || k === 'venue') { const c = $('.cta'); if (c) { /* обновим только кнопку, не трогая поля ввода */ const why = stepWhy(S.draft); const w = c.querySelector('.why'); if (w) w.textContent = why; const b = c.querySelector('[data-act="cNext"],[data-act="cPublish"]'); if (b) b.classList.toggle('off', !!why); } } }
+});
+document.addEventListener('change', ev => {
+  const k = ev.target && ev.target.dataset && ev.target.dataset.bind;
+  if (k === 'time' || k === 'district' || k === 'venue') { if (S.draft) { S.draft[k] = ev.target.value; if (k === 'time') render(); } }
+});
+document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target && ev.target.id === 'chatinput') { ev.preventDefault(); A.say(); } });
+
+/* ============================ ЗАПУСК ============================ */
+function start() {
+  meInit();
+  if (S.tgName === '' && TG.user) S.tgName = tgNameOf(TG.user);
+  let code = (/[?&]t=([A-Za-z0-9]{6})\b/.exec(qs) || [])[1] || '';
+  if (!code) code = tgStartParam();
+  const h0 = location.hash; if (code && (!h0 || h0 === '#' || h0 === '#/' || /^#tgWebApp/.test(h0))) location.hash = '#/t/' + code.toUpperCase();
+  window.__eb = NET.mode() === 'mock' ? { S, ui, ME, MOCK, go, nowMs, refresh, render } : undefined;
+  render();
+  loadMe().then(() => { render(); refresh(true); });
+  if (route().n === 'chat') loadChat(route().id, true).then(() => render()).catch(() => {});
+}
+meInit();
+if (IN_TG) {
+  const boot = () => tgInit(window.Telegram && window.Telegram.WebApp, start);
+  if (window.Telegram && window.Telegram.WebApp) boot();
+  else { const sc = document.createElement('script'); sc.src = 'https://telegram.org/js/telegram-web-app.js'; sc.onload = boot; sc.onerror = start; document.head.appendChild(sc); }
+} else start();
+</script>
+</body>
+</html>
